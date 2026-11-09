@@ -1,0 +1,16 @@
+# macOS e RStudio
+.DS_Store
+.Rproj.user/
+.Rhistory
+.RData
+
+# intermediários do Quarto e do LaTeX
+.quarto/
+*_files/
+/*.tex
+/*.log
+/*.aux
+
+# saídas renderizadas dos checkpoints (os participantes geram as suas)
+participantes/minicurso-quarto/checkpoints/*.html
+participantes/minicurso-quarto/checkpoints/*.pdf

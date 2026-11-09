@@ -1,0 +1,111 @@
+/*-- scss:defaults --*/
+
+// Lab MESTRE UFU · tema para documentos HTML (Manual da Marca v1.2)
+$lm-profundo: #0B1F3A;
+$lm-petroleo: #1E5F74;
+$lm-ciano:    #3DD6D0;
+$lm-dourado:  #D9B44A;
+$lm-gelo:     #F5F7FA;
+$lm-grafite:  #2E3440;
+$lm-apoio:    #5B6575;
+$lm-linha:    #E2E7EE;
+
+// "SourceSans3" sem espaço: o nome com número precisaria de aspas no CSS
+$font-family-sans-serif: SourceSans3, Arial, sans-serif;
+$font-family-monospace: "JetBrains Mono", Consolas, "Courier New", monospace;
+$headings-font-family: Montserrat, Arial, sans-serif;
+$headings-font-weight: 600;
+$headings-color: $lm-profundo;
+
+$body-color: $lm-grafite;
+$body-bg: #FFFFFF;
+$primary: $lm-petroleo;
+$link-color: $lm-petroleo;
+$code-color: $lm-petroleo;
+$code-bg: $lm-gelo;
+$code-block-bg: $lm-gelo;
+$code-block-border-left: $lm-petroleo;
+$table-border-color: $lm-linha;
+
+$callout-color-note: $lm-petroleo;
+$callout-color-tip: $lm-ciano;
+$callout-color-important: $lm-profundo;
+$callout-color-caution: $lm-dourado;
+$callout-color-warning: $lm-dourado;
+
+/*-- scss:rules --*/
+
+body {
+  font-size: 1.06rem;
+  line-height: 1.6;
+}
+
+h2 {
+  margin-top: 2.2rem;
+  padding-bottom: 0;
+  border-bottom: none;
+}
+
+h2::after {
+  content: "";
+  display: block;
+  width: 2.2rem;
+  height: 4px;
+  margin-top: 0.4rem;
+  border-radius: 2px;
+  background: $lm-ciano;
+}
+
+h3 {
+  color: $lm-petroleo;
+}
+
+// Cabeçalho do documento: cores aqui; imagens em _tema/documento.css
+.quarto-title-banner .title {
+  color: #FFFFFF;
+  font-weight: 600;
+}
+
+.quarto-title-banner .subtitle {
+  color: $lm-ciano;
+  font-family: $headings-font-family;
+  font-weight: 500;
+}
+
+.quarto-title-meta-heading {
+  font-family: $headings-font-family;
+  letter-spacing: 0.08em;
+  color: $lm-petroleo;
+}
+
+// Código: sem ligaduras, para "<-" aparecer como se digita
+code,
+pre,
+kbd {
+  font-variant-ligatures: none;
+  font-feature-settings: "liga" 0, "calt" 0;
+}
+
+div.sourceCode {
+  border: 1px solid $lm-linha;
+  border-left: 4px solid $lm-petroleo;
+  border-radius: 8px;
+}
+
+// Tabelas
+table th {
+  color: $lm-profundo;
+  font-family: $headings-font-family;
+  font-weight: 600;
+  font-size: 0.92em;
+  border-bottom: 2px solid $lm-petroleo !important;
+}
+
+// Rodapé com a barra institucional
+.barra-institucional {
+  display: block;
+  width: 11cm;
+  max-width: 100%;
+  height: auto;
+  margin: 3rem 0 1rem 0;
+}

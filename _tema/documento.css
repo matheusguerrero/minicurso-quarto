@@ -1,0 +1,18 @@
+/* Imagens do cabeçalho dos documentos HTML do Lab MESTRE.
+   Ficam num CSS à parte porque os caminhos url() são relativos a este arquivo. */
+.quarto-title-banner {
+  background-color: #0B1F3A;
+  background-image: url("img/marca-dagua.svg");
+  background-repeat: no-repeat;
+  background-position: right -40px center;
+  background-size: auto 170%;
+}
+
+.quarto-title-banner .quarto-title::before {
+  content: "";
+  display: block;
+  width: 180px;
+  height: 80px;
+  margin-bottom: 1.2rem;
+  background: url("img/labmestre-assinatura-horizontal-negativo.svg") left center / contain no-repeat;
+}

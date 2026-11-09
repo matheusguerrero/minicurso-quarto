@@ -1,0 +1,58 @@
+---
+title: "Relatórios e apresentações com Quarto no RStudio"
+subtitle: "Minicurso de 4 horas · material para participantes"
+author: "Prof. Dr. Matheus B. Guerrero · Lab MESTRE · IME · UFU"
+pagetitle: "Minicurso Quarto no RStudio · Lab MESTRE UFU"
+description: "Slides, apostila e pasta do minicurso de Quarto no RStudio do Lab MESTRE (IME/UFU)."
+lang: pt-BR
+format:
+  html:
+    theme: [cosmo, _tema/labmestre-html.scss]
+    css: [_tema/fontes.css, _tema/documento.css]
+    title-block-banner: true
+    embed-resources: true
+    include-in-header:
+      text: '<link rel="icon" type="image/svg+xml" href="_tema/img/favicon.svg">'
+---
+
+## Antes do curso
+
+Instale o R, o RStudio e os pacotes seguindo a primeira seção da apostila. Leva uns 30 minutos e depende de internet, então faça em casa, antes do dia. Se algo der errado, anote a mensagem de erro e traga: resolvemos na abertura.
+
+[Apostila em PDF](apostila.pdf){.btn .btn-primary} [Apostila no navegador](apostila.html){.btn .btn-outline-primary}
+
+## No dia
+
+1. Baixe a pasta do curso:
+
+   [Baixar minicurso-quarto.zip](participantes/minicurso-quarto.zip){.btn .btn-primary download="minicurso-quarto.zip"}
+
+2. **Extraia** o arquivo. No Windows: botão direito › *Extrair tudo*. Não trabalhe dentro do `.zip`.
+3. Entre na pasta extraída e dê dois cliques em `minicurso-quarto.Rproj`.
+
+A pasta traz os dados, um arquivo pronto para cada parte do curso, a identidade visual do Lab MESTRE e, em `material/`, os slides e a apostila.
+
+## Slides
+
+Os slides abrem no navegador. Você pode acompanhar por eles e copiar os códigos: passe o mouse sobre um bloco de código e clique no ícone de copiar, no canto direito.
+
+[Abrir os slides](slides.html){.btn .btn-primary}
+
+## Roteiro
+
+| Início | Parte |
+|:--|:--|
+| 0:00 | Abertura e checagem da instalação |
+| 0:15 | 1 · R e RStudio: o mínimo |
+| 1:00 | Pausa |
+| 1:10 | 2 · Relatório em HTML |
+| 2:00 | 3 · Relatório em PDF |
+| 2:35 | Pausa |
+| 2:45 | 4 · Apresentações: revealjs e beamer |
+| 3:40 | 5 · Identidade visual e compartilhamento |
+
+## Contato
+
+Dúvidas: [matheusguerrero@ufu.br](mailto:matheusguerrero@ufu.br) · [labmestreufu.com.br](https://labmestreufu.com.br)
+
+![](_tema/img/labmestre-barra-horizontal-ufu-ime-cor.svg){.barra-institucional fig-alt="UFU, IME e Lab MESTRE"}

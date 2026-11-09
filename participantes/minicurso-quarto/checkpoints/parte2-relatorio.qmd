@@ -1,0 +1,69 @@
+---
+title: "Pinguins de Palmer"
+author: "Seu Nome"
+date: today
+date-format: long
+lang: pt-BR
+format:
+  html:
+    toc: true
+    code-fold: true
+    embed-resources: true
+---
+
+```{r}
+#| label: setup
+#| message: false
+library(ggplot2)
+# Este arquivo está dentro de checkpoints/. O "../" sobe uma pasta.
+# No seu relatorio.qmd, na pasta principal, use "dados/pinguins.csv".
+pinguins <- read.csv("../dados/pinguins.csv")
+```
+
+## Introdução
+
+Este relatório analisa medidas de **344 pinguins** de três espécies,
+coletadas entre 2007 e 2009 no arquipélago Palmer, na Antártica.
+
+As variáveis principais são:
+
+- massa corporal (g);
+- comprimento da nadadeira (mm);
+- comprimento e profundidade do bico (mm).
+
+## Massa e nadadeira
+
+A amostra tem `r nrow(pinguins)` pinguins. A massa média é
+`r round(mean(pinguins$massa_g, na.rm = TRUE))` g.
+
+```{r}
+#| label: fig-massa
+#| fig-cap: "Massa corporal e comprimento da nadadeira."
+#| warning: false
+ggplot(pinguins, aes(x = nadadeira_mm, y = massa_g, color = especie)) +
+  geom_point() +
+  labs(x = "Nadadeira (mm)", y = "Massa (g)", color = "Espécie")
+```
+
+```{r}
+#| label: tbl-medias
+#| tbl-cap: "Médias por espécie."
+medias <- aggregate(cbind(massa_g, nadadeira_mm) ~ especie,
+                    data = pinguins, FUN = mean)
+knitr::kable(medias, digits = 1,
+             col.names = c("Espécie", "Massa (g)", "Nadadeira (mm)"))
+```
+
+## Bicos
+
+O comprimento médio do bico é
+`r round(mean(pinguins$bico_comp_mm, na.rm = TRUE), 1)` mm.
+
+```{r}
+#| label: fig-bicos
+#| fig-cap: "Comprimento do bico por espécie."
+#| warning: false
+ggplot(pinguins, aes(x = especie, y = bico_comp_mm)) +
+  geom_boxplot() +
+  labs(x = "Espécie", y = "Comprimento do bico (mm)")
+```

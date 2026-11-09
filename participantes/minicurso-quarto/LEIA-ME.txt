@@ -1,0 +1,31 @@
+MINICURSO · RELATÓRIOS E APRESENTAÇÕES COM QUARTO NO RSTUDIO
+Lab MESTRE · IME · UFU
+=============================================================
+
+COMO COMEÇAR
+   1. Extraia este .zip (no Windows: botão direito > Extrair tudo).
+   2. Dê dois cliques em minicurso-quarto.Rproj.
+   3. O RStudio abre com "minicurso-quarto" no canto superior direito.
+
+O QUE TEM AQUI
+   minicurso-quarto.Rproj ... abre o projeto no RStudio
+   dados/pinguins.csv ....... os dados do curso
+   checkpoints/ ............. um arquivo pronto para cada parte do curso
+   extras/labmestre.yml ..... identidade visual do Lab MESTRE (Parte 5)
+   material/ ................ os slides do curso (abra no navegador) e a apostila
+
+SE VOCÊ SE PERDER NO CURSO
+   Abra o checkpoint da parte em que estamos, renderize e continue nele.
+   Os checkpoints leem os dados com "../dados/pinguins.csv" porque estão
+   dentro da pasta checkpoints/. Nos seus arquivos, na pasta principal,
+   use "dados/pinguins.csv".
+
+DADOS
+   Medidas de 344 pinguins de três espécies do arquipélago Palmer, na
+   Antártica (2007 a 2009). Fonte: Gorman, Williams e Fraser (2014),
+   PLoS ONE 9(3): e90081, distribuídos no pacote palmerpenguins
+   (Horst, Hill e Gorman, 2020), licença CC0. Nomes traduzidos para o curso.
+
+CONTATO
+   Prof. Dr. Matheus B. Guerrero · matheusguerrero@ufu.br
+   labmestreufu.com.br

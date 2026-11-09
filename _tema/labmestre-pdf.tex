@@ -1,0 +1,89 @@
+% Lab MESTRE UFU · preâmbulo para documentos PDF (KOMA-Script)
+% Cores e tipografia: Manual da Marca v1.2 (pp. 9, 10 e 14)
+\usepackage{xcolor}
+\definecolor{lmprofundo}{HTML}{0B1F3A}
+\definecolor{lmpetroleo}{HTML}{1E5F74}
+\definecolor{lmciano}{HTML}{3DD6D0}
+\definecolor{lmdourado}{HTML}{D9B44A}
+\definecolor{lmgelo}{HTML}{F5F7FA}
+\definecolor{lmgrafite}{HTML}{2E3440}
+\definecolor{lmapoio}{HTML}{5B6575}
+\definecolor{lmlinha}{HTML}{E2E7EE}
+
+\AtBeginDocument{\color{lmgrafite}}
+
+% Fontes (arquivos em _tema/fontes/, licença OFL). Ficam aqui, e não no YAML,
+% porque o Pandoc escaparia o "_" do caminho.
+\usepackage{fontspec}
+\setmainfont{SourceSans3}[
+  Path=_tema/fontes/, Extension=.ttf,
+  UprightFont=*-Regular, BoldFont=*-Semibold,
+  ItalicFont=*-It, BoldItalicFont=*-SemiboldIt]
+\setsansfont{Montserrat}[
+  Path=_tema/fontes/, Extension=.ttf,
+  UprightFont=*-SemiBold, BoldFont=*-Bold,
+  ItalicFont=*-SemiBoldItalic, BoldItalicFont=*-SemiBoldItalic]
+\setmonofont{JetBrainsMono}[
+  Path=_tema/fontes/, Extension=.ttf,
+  UprightFont=*-Regular, BoldFont=*-Bold,
+  ItalicFont=*-Italic, BoldItalicFont=*-Bold,
+  Scale=0.86, Ligatures=NoCommon, Contextuals=NoAlternate]
+
+% Títulos em Montserrat SemiBold (fonte sem serifa do documento)
+\setkomafont{disposition}{\sffamily\color{lmprofundo}}
+\addtokomafont{section}{\Large}
+\addtokomafont{subsection}{\large\color{lmpetroleo}}
+\addtokomafont{subsubsection}{\normalsize\color{lmpetroleo}}
+\setkomafont{title}{\sffamily\color{lmprofundo}}
+\setkomafont{subtitle}{\sffamily\large\color{lmpetroleo}}
+\setkomafont{author}{\normalfont}
+\setkomafont{date}{\normalfont\color{lmapoio}}
+
+% Fio ciano sob os títulos de seção (Manual, p. 13)
+\makeatletter
+\renewcommand\sectionlinesformat[4]{%
+  \Ifstr{#1}{section}{%
+    % parbox: o título e o fio ficam sempre na mesma página
+    \parbox[t]{\linewidth}{\raggedsection\@hangfrom{\hskip #2#3}{#4}\par
+      \vspace{5pt}{\color{lmciano}\rule{14mm}{1.2mm}}}%
+  }{%
+    \@hangfrom{\hskip #2#3}{#4}%
+  }%
+}
+\makeatother
+
+% Assinatura acima do título
+\titlehead{\includegraphics[height=13mm]{_tema/img/labmestre-assinatura-horizontal-cor-RGB.pdf}\vspace{6mm}}
+
+% Cabeçalho e rodapé (papel timbrado, Manual p. 14)
+\usepackage{scrlayer-scrpage}
+\clearpairofpagestyles
+\setkomafont{pageheadfoot}{\normalfont\small\color{lmapoio}}
+\setkomafont{pagenumber}{\normalfont\small\color{lmapoio}}
+\ihead{\includegraphics[height=6mm]{_tema/img/labmestre-assinatura-horizontal-cor-RGB.pdf}}
+\ohead{Quarto no RStudio · apostila do minicurso}
+\ifoot{labmestreufu.com.br}
+\ofoot{\pagemark}
+% Primeira página: barra institucional UFU + IME + Lab MESTRE no rodapé
+\cfoot[{\raisebox{-0.4cm}[0pt][0pt]{\includegraphics[width=11cm]{_tema/img/labmestre-barra-horizontal-ufu-ime-cor-RGB.pdf}}}]{}
+\ifoot[]{labmestreufu.com.br}
+\ofoot[]{\pagemark}
+\pagestyle{scrheadings}
+
+% Código com fundo Branco Gelo
+\definecolor{shadecolor}{HTML}{F5F7FA}
+
+% Tabelas um pouco mais arejadas
+\renewcommand{\arraystretch}{1.25}
+
+% Sumário mais compacto
+\RedeclareSectionCommand[tocbeforeskip=.45em plus 1pt]{section}
+
+% Caixas (callouts) nas cores da marca
+\AtBeginDocument{%
+  \definecolor{quarto-callout-note-color}{HTML}{1E5F74}%
+  \definecolor{quarto-callout-tip-color}{HTML}{3DD6D0}%
+  \definecolor{quarto-callout-important-color}{HTML}{0B1F3A}%
+  \definecolor{quarto-callout-warning-color}{HTML}{D9B44A}%
+  \definecolor{quarto-callout-caution-color}{HTML}{D9B44A}%
+}

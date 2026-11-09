@@ -1,0 +1,87 @@
+---
+title: "Pinguins de Palmer"
+subtitle: "Minicurso de Quarto no RStudio"
+author: "Seu Nome"
+date: today
+date-format: long
+lang: pt-BR
+format:
+  revealjs:
+    theme: simple
+    slide-number: true
+    footer: "Minicurso de Quarto no RStudio"
+  beamer:
+    aspectratio: 169
+    theme: Madrid
+---
+
+```{r}
+#| label: setup
+#| include: false
+library(ggplot2)
+# Este arquivo está dentro de checkpoints/. O "../" sobe uma pasta.
+# No seu apresentacao.qmd, na pasta principal, use "dados/pinguins.csv".
+pinguins <- read.csv("../dados/pinguins.csv")
+```
+
+## Os dados
+
+::: {.incremental}
+- 344 pinguins de três espécies
+- Arquipélago Palmer, na Antártica
+- Coletas entre 2007 e 2009
+:::
+
+::: {.notes}
+Citar a fonte: Gorman, Williams e Fraser (2014), pacote palmerpenguins.
+:::
+
+## Massa e nadadeira
+
+```{r}
+#| echo: false
+#| warning: false
+g <- ggplot(pinguins, aes(x = nadadeira_mm, y = massa_g, color = especie)) +
+  geom_point() +
+  labs(x = "Nadadeira (mm)", y = "Massa (g)", color = "Espécie")
+
+# Gráfico interativo no HTML; gráfico comum no PDF
+if (knitr::is_html_output()) plotly::ggplotly(g) else g
+```
+
+## Massa por espécie
+
+:::: {.columns}
+
+::: {.column width="60%"}
+```{r}
+#| echo: false
+#| warning: false
+ggplot(pinguins, aes(x = especie, y = massa_g)) +
+  geom_boxplot() +
+  labs(x = "Espécie", y = "Massa (g)")
+```
+:::
+
+::: {.column width="40%"}
+- Os Gentoo são os mais pesados.
+- Adélia e Barbicha têm massas parecidas.
+:::
+
+::::
+
+## Médias por espécie
+
+```{r}
+#| echo: false
+medias <- aggregate(cbind(massa_g, nadadeira_mm) ~ especie,
+                    data = pinguins, FUN = mean)
+knitr::kable(medias, digits = 1,
+             col.names = c("Espécie", "Massa (g)", "Nadadeira (mm)"))
+```
+
+## Conclusões
+
+- Massa e nadadeira crescem juntas.
+- As espécies diferem bastante em tamanho.
+- Tudo neste arquivo é refeito com um clique em **Render**.

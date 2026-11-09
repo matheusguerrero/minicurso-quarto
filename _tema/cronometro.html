@@ -1,0 +1,43 @@
+<script>
+// Cronômetro para os exercícios. No slide: [5]{.cronometro} cria um
+// cronômetro de 5 minutos. Um clique inicia ou pausa; duplo clique reinicia.
+// Quando o tempo acaba, o cronômetro fica dourado (cor dos "extremos").
+document.addEventListener("DOMContentLoaded", function () {
+  document.querySelectorAll(".cronometro").forEach(function (el) {
+    var minutos = parseFloat(el.textContent.replace(",", ".")) || 5;
+    var total = Math.round(minutos * 60);
+    var resta = total;
+    var relogio = null;
+    var formata = function (s) {
+      return Math.floor(s / 60) + ":" + String(s % 60).padStart(2, "0");
+    };
+    var para = function () {
+      clearInterval(relogio);
+      relogio = null;
+      el.classList.remove("rodando");
+    };
+    el.textContent = formata(resta);
+    el.setAttribute("role", "button");
+    el.setAttribute("title", "Clique para iniciar ou pausar. Duplo clique reinicia.");
+    el.addEventListener("click", function (e) {
+      e.stopPropagation();
+      if (relogio) { para(); return; }
+      if (resta <= 0) { resta = total; el.classList.remove("fim", "ultimo-minuto"); }
+      el.classList.add("rodando");
+      relogio = setInterval(function () {
+        resta -= 1;
+        el.textContent = formata(Math.max(resta, 0));
+        if (resta <= 60) el.classList.add("ultimo-minuto");
+        if (resta <= 0) { para(); el.classList.add("fim"); }
+      }, 1000);
+    });
+    el.addEventListener("dblclick", function (e) {
+      e.stopPropagation();
+      para();
+      resta = total;
+      el.textContent = formata(resta);
+      el.classList.remove("fim", "ultimo-minuto");
+    });
+  });
+});
+</script>

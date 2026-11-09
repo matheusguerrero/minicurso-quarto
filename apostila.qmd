@@ -1,0 +1,349 @@
+---
+title: "Relatórios e apresentações com Quarto no RStudio"
+subtitle: "Apostila do minicurso: instalação, roteiro e consulta rápida"
+author: "Prof. Dr. Matheus B. Guerrero · Lab MESTRE · IME · UFU"
+date: today
+date-format: long
+abstract-title: "Sobre esta apostila"
+abstract: "Esta apostila acompanha o minicurso de 4 horas. A primeira parte deve ser feita **antes do curso**: a instalação leva uns 30 minutos e depende de internet. O resto serve para consulta durante e depois do curso."
+lang: pt-BR
+materiais: "matheusguerrero.github.io/minicurso-quarto"
+bibliography: referencias.bib
+engine: knitr
+format:
+  html:
+    theme: [cosmo, _tema/labmestre-html.scss]
+    css: [_tema/fontes.css, _tema/documento.css]
+    title-block-banner: true
+    toc: true
+    toc-title: "Nesta apostila"
+    embed-resources: true
+    code-copy: true
+    highlight-style: github
+  pdf:
+    documentclass: scrartcl
+    papersize: a4
+    fontsize: 10.5pt
+    geometry:
+      - top=2.8cm
+      - bottom=3.6cm
+      - left=2.4cm
+      - right=2.4cm
+      - headheight=9mm
+      - headsep=6mm
+      - footskip=2.5cm
+    toc: true
+    toc-title: "Nesta apostila"
+    number-sections: false
+    shift-heading-level-by: -1
+    latex-min-runs: 2
+    code-block-bg: "#F5F7FA"
+    code-block-border-left: "#1E5F74"
+    colorlinks: true
+    linkcolor: lmpetroleo
+    urlcolor: lmpetroleo
+    highlight-style: github
+    include-in-header: _tema/labmestre-pdf.tex
+---
+
+```{=latex}
+\clearpage
+```
+
+## Antes do curso: instalação
+
+Faça os passos na ordem. Se algo der errado, anote a mensagem de erro e traga no dia: resolvemos na abertura.
+
+### 1. Instale o R
+
+Acesse [cran.r-project.org](https://cran.r-project.org) e baixe o instalador do seu sistema.
+
+- **Windows**: *Download R for Windows* › *base* › *Download R-4.x.x for Windows*.
+- **Mac**: *Download R for macOS*. Escolha o arquivo `arm64` se o seu Mac tem chip M1, M2, M3 ou M4, e `x86_64` se é um Mac com processador Intel. Na dúvida, veja no menu da maçã › *Sobre este Mac*.
+
+Instale com as opções padrão.
+
+### 2. Instale o RStudio
+
+Acesse [posit.co/download/rstudio-desktop](https://posit.co/download/rstudio-desktop/) e baixe o **RStudio Desktop** (gratuito). O Quarto já vem dentro do RStudio: não é preciso instalá-lo à parte.
+
+### 3. Instale os pacotes
+
+Abra o RStudio. No painel **Console** (embaixo, à esquerda), cole a linha abaixo e aperte Enter:
+
+```{.r}
+install.packages(c("rmarkdown", "knitr", "ggplot2", "plotly", "tinytex"))
+```
+
+Se o RStudio perguntar sobre instalar a partir do código-fonte ("from sources"), responda **No**.
+
+### 4. Instale o TinyTeX (para gerar PDF)
+
+O PDF do Quarto passa pelo LaTeX. O TinyTeX é uma versão pequena do LaTeX, feita para isso. No Console:
+
+```{.r}
+tinytex::install_tinytex()
+```
+
+A instalação leva alguns minutos. No Windows, podem aparecer janelas e avisos: deixe terminar. Depois, **feche e abra o RStudio**.
+
+### 5. Teste
+
+No Console, rode uma linha de cada vez:
+
+```{.r}
+library(rmarkdown)
+library(ggplot2)
+library(plotly)
+tinytex::is_tinytex()
+```
+
+As três primeiras linhas não devem mostrar nada. A última deve responder `TRUE`. Se aparecer `there is no package called ...`, repita o passo 3.
+
+::: {.callout-tip}
+## Sem permissão para instalar programas?
+Em computadores da instituição, às vezes não é possível instalar nada. Nesse caso, crie uma conta gratuita no [Posit Cloud](https://posit.cloud): o RStudio roda no navegador, com o Quarto incluído. Faça os passos 3 a 5 lá dentro.
+:::
+
+## No dia: o material
+
+1. Acesse **{{< meta materiais >}}** e baixe `minicurso-quarto.zip`.
+2. **Extraia** o arquivo. No Windows: botão direito › *Extrair tudo*. Não trabalhe dentro do `.zip`.
+3. Entre na pasta extraída e dê dois cliques em `minicurso-quarto.Rproj`. O RStudio abre com **minicurso-quarto** no canto superior direito.
+
+| Na pasta | Para que serve |
+|:--|:--|
+| `minicurso-quarto.Rproj` | abre o projeto no RStudio |
+| `dados/pinguins.csv` | os dados usados no curso |
+| `checkpoints/` | um arquivo pronto para cada parte, para quem se perder |
+| `extras/labmestre.yml` | a identidade visual do Lab MESTRE (Parte 5) |
+| `material/` | os slides do curso (abra no navegador) e esta apostila |
+
+Os dados são medidas de 344 pinguins de três espécies (Adélia, Barbicha e Gentoo), coletadas entre 2007 e 2009 no arquipélago Palmer, na Antártica [@gorman2014; @horst2020]. Os nomes das colunas foram traduzidos para o curso.
+
+## Roteiro do curso
+
+| Início | Parte | O que você vai fazer |
+|:--|:--|:--|
+| 0:00 | Abertura | conferir a instalação e abrir o projeto |
+| 0:15 | 1 · R e RStudio | Console, objetos, funções, ler dados, gráficos com `ggplot2` |
+| 1:00 | Pausa | |
+| 1:10 | 2 · Relatório HTML | cabeçalho YAML, Markdown, blocos de código, tabelas, números no texto |
+| 2:00 | 3 · Relatório PDF | o mesmo relatório em PDF, referências cruzadas, equações |
+| 2:35 | Pausa | |
+| 2:45 | 4 · Apresentações | slides revealjs (HTML) e beamer (PDF) |
+| 3:40 | 5 · Identidade visual | `brand.yml`, compartilhar os resultados |
+
+## Consulta rápida
+
+### Atalhos do RStudio
+
+| Ação | Windows e Linux | Mac |
+|:--|:--|:--|
+| Rodar a linha ou a seleção | `Ctrl + Enter` | `Cmd + Enter` |
+| Renderizar o documento | `Ctrl + Shift + K` | `Cmd + Shift + K` |
+| Inserir bloco de código | `Ctrl + Alt + I` | `Cmd + Option + I` |
+| Rodar o bloco atual | `Ctrl + Shift + Enter` | `Cmd + Shift + Enter` |
+| Escrever `<-` | `Alt + -` | `Option + -` |
+| Comentar ou descomentar linhas | `Ctrl + Shift + C` | `Cmd + Shift + C` |
+| Novo script R | `Ctrl + Shift + N` | `Cmd + Shift + N` |
+| Salvar | `Ctrl + S` | `Cmd + S` |
+| Interromper um comando no Console | `Esc` | `Esc` |
+
+### O mínimo de R
+
+| Código | O que faz |
+|:--|:--|
+| `x <- 5` | guarda o valor 5 no objeto `x` |
+| `c(7.5, 8, 6.5)` | junta valores num vetor |
+| `mean(x)`, `sd(x)`, `round(x, 1)` | média, desvio-padrão, arredondamento |
+| `mean(x, na.rm = TRUE)` | média ignorando valores faltantes (`NA`) |
+| `?mean` | abre a ajuda da função |
+| `library(ggplot2)` | carrega um pacote (toda vez que abrir o R) |
+| `install.packages("ggplot2")` | instala um pacote (uma vez por computador) |
+| `dados <- read.csv("dados/arquivo.csv")` | lê um arquivo CSV |
+| `head(dados)`, `nrow(dados)`, `View(dados)` | primeiras linhas, número de linhas, planilha |
+| `dados$coluna` | uma coluna da tabela |
+| `table(dados$coluna)` | contagem de cada valor |
+
+Um gráfico com `ggplot2` tem três partes: os dados, o mapeamento (`aes`) e a geometria (`geom_...`).
+
+```{.r}
+ggplot(pinguins, aes(x = nadadeira_mm, y = massa_g, color = especie)) +
+  geom_point()
+```
+
+Troque `geom_point()` por `geom_histogram()` (só com `x`), `geom_boxplot()` ou `geom_line()`. O `+` fica no fim da linha.
+
+### Anatomia de um documento Quarto
+
+````{.markdown}
+---
+title: "Pinguins de Palmer"
+author: "Seu Nome"
+date: today
+date-format: long
+lang: pt-BR
+format: html
+---
+
+```{{r}}
+#| label: setup
+#| message: false
+library(ggplot2)
+pinguins <- read.csv("dados/pinguins.csv")
+```
+
+## Introdução
+
+A amostra tem `r knitr::inline_expr("nrow(pinguins)")` pinguins.
+
+```{{r}}
+#| label: fig-massa
+#| fig-cap: "Massa corporal e comprimento da nadadeira."
+#| echo: false
+ggplot(pinguins, aes(x = nadadeira_mm, y = massa_g)) +
+  geom_point()
+```
+
+A @fig-massa mostra que...
+````
+
+O documento renderizado **não enxerga** o que você criou no Console. Tudo o que ele usa (pacotes, dados, objetos) precisa estar dentro dele.
+
+### Markdown
+
+| Você escreve | Resultado |
+|:--|:--|
+| `## Seção` e `### Subseção` | títulos |
+| `**negrito**` e `*itálico*` | **negrito** e *itálico* |
+| `- item` | lista com marcadores |
+| `1. item` | lista numerada |
+| `[texto](https://quarto.org)` | link |
+| `![Legenda](figura.png)` | imagem |
+| `$\bar{x}$` e `$$ ... $$` | fórmula no texto e em destaque |
+| `@fig-nome`, `@tbl-nome`, `@eq-nome` | referência cruzada |
+
+Deixe uma linha em branco entre parágrafos, antes de listas e antes de títulos.
+
+### Opções dos blocos de código
+
+Cada opção vai numa linha que começa com `#|`, no topo do bloco.
+
+| Opção | Efeito |
+|:--|:--|
+| `label: fig-nome` | nome do bloco; com `fig-` ou `tbl-` dá para citar no texto |
+| `fig-cap: "..."` e `tbl-cap: "..."` | legenda da figura ou da tabela |
+| `echo: false` | mostra o resultado e esconde o código |
+| `eval: false` | mostra o código sem rodar |
+| `include: false` | roda, mas não mostra nada |
+| `warning: false` e `message: false` | esconde avisos e mensagens |
+| `fig-width: 6` e `fig-height: 4` | tamanho do gráfico, em polegadas |
+
+Para valer no documento inteiro, use o cabeçalho: `execute:` e, abaixo, `echo: false`.
+
+### Cabeçalho YAML por formato
+
+Relatório em HTML e em PDF no mesmo arquivo:
+
+```{.yaml}
+format:
+  html:
+    toc: true              # sumário
+    code-fold: true        # código recolhido
+    embed-resources: true  # um único arquivo .html
+  pdf:
+    toc: true
+    number-sections: true
+    papersize: a4
+    geometry:
+      - margin=2.5cm
+    echo: false            # sem código no PDF
+```
+
+Outros formatos de documento: `typst` (PDF sem LaTeX) e `docx` (Word).
+
+Apresentação em revealjs e em beamer:
+
+```{.yaml}
+format:
+  revealjs:
+    theme: simple          # default, dark, serif, solarized, moon...
+    slide-number: true
+    footer: "Texto do rodapé"
+    incremental: false
+  beamer:
+    aspectratio: 169
+    theme: Madrid          # Warsaw, Boadilla, Singapore...
+```
+
+Com mais de um formato, escolha qual renderizar na setinha ao lado do botão **Render**. Para renderizar todos de uma vez, use a aba **Terminal**: `quarto render relatorio.qmd`.
+
+### Slides
+
+| Você escreve | Resultado |
+|:--|:--|
+| `# Título` | slide de seção |
+| `## Título` | novo slide |
+| `---` | novo slide sem título |
+| `::: {.incremental}` ... `:::` | lista que aparece item a item |
+| `:::: {.columns}` com `::: {.column width="50%"}` | colunas |
+| `::: {.notes}` ... `:::` | notas do apresentador (tecla S) |
+| `## Título {.smaller}` | letra menor no slide |
+| `## Título {background-color="#0B1F3A"}` | cor de fundo |
+
+Teclas na apresentação revealjs: setas para navegar, **F** tela cheia, **S** notas do apresentador, **O** visão geral, **E** modo de impressão (depois `Ctrl + P` › Salvar como PDF).
+
+Gráfico interativo no HTML e comum no PDF, no mesmo bloco:
+
+```{.r}
+g <- ggplot(pinguins, aes(x = nadadeira_mm, y = massa_g)) + geom_point()
+if (knitr::is_html_output()) plotly::ggplotly(g) else g
+```
+
+### Identidade visual
+
+Para aplicar as cores, as fontes e o logo do Lab MESTRE num documento HTML ou numa apresentação revealjs, acrescente ao cabeçalho:
+
+```{.yaml}
+brand: extras/labmestre.yml
+```
+
+Nos slides, apague a linha `theme:`. Para outra instituição, copie o arquivo e troque cores, fontes e logo. O formato se chama **brand.yml** e está documentado em [quarto.org/docs/authoring/brand.html](https://quarto.org/docs/authoring/brand.html).
+
+### Erros comuns
+
+| Mensagem ou sintoma | Causa provável | O que fazer |
+|:--|:--|:--|
+| `could not find function` | função escrita errada ou pacote não carregado | confira maiúsculas e o `library()` |
+| `object '...' not found` | objeto criado no Console, não no documento | crie o objeto dentro do `.qmd` |
+| `there is no package called` | pacote não instalado | `install.packages("nome")` |
+| `cannot open file 'dados/...'` | caminho errado ou projeto não aberto | abra o `.Rproj`; confira o caminho com Tab |
+| Console mostra `+` | comando incompleto | feche parênteses e aspas ou aperte Esc |
+| `YAML` com número de linha | indentação ou espaço depois dos dois-pontos | dois espaços por nível, sem Tab |
+| `No TeX installation was detected` | falta o TinyTeX | `tinytex::install_tinytex()` e reinicie |
+| `Functions that produce HTML output...` | widget interativo num PDF | use o `if (knitr::is_html_output())` acima |
+| `Permission denied` (Windows) | o PDF está aberto no leitor | feche o PDF e renderize de novo |
+
+## Para continuar
+
+- Guia do Quarto: [quarto.org/docs/guide](https://quarto.org/docs/guide/)
+- Apresentações revealjs: [quarto.org/docs/presentations/revealjs](https://quarto.org/docs/presentations/revealjs/)
+- Apresentações beamer: [quarto.org/docs/presentations/beamer.html](https://quarto.org/docs/presentations/beamer.html)
+- Folha de consulta do Quarto, da Posit: [rstudio.github.io/cheatsheets/quarto.pdf](https://rstudio.github.io/cheatsheets/quarto.pdf)
+- *R para Ciência de Dados*, 2ª edição em português: [cienciadedatos.github.io/pt-r4ds](https://cienciadedatos.github.io/pt-r4ds/)
+
+Próximos passos: citações com `bibliography`, painéis com `format: dashboard`, sites e livros com projetos Quarto.
+
+## Créditos
+
+Dados: pacote `palmerpenguins` [@horst2020], a partir de @gorman2014, licença CC0. Fontes: Montserrat, Source Sans 3 e JetBrains Mono (SIL Open Font License). Identidade visual: Manual da Marca do Lab MESTRE UFU, versão 1.2.
+
+::: {.content-visible when-format="html"}
+![](_tema/img/labmestre-barra-horizontal-ufu-ime-cor.svg){.barra-institucional fig-alt="UFU, IME e Lab MESTRE"}
+:::
+
+## Referências {.unnumbered .unlisted}
+
+::: {#refs}
+:::

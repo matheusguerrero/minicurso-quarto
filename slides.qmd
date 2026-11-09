@@ -1,0 +1,1720 @@
+---
+title: "Relatórios e apresentações com Quarto no RStudio"
+subtitle: "Minicurso · 4 horas"
+author: "Prof. Dr. Matheus B. Guerrero"
+afiliacao: "Lab MESTRE · IME · UFU"
+lang: pt-BR
+materiais: "matheusguerrero.github.io/minicurso-quarto"
+engine: knitr
+knitr:
+  opts_knit:
+    root.dir: participantes/minicurso-quarto
+execute:
+  echo: true
+  warning: false
+  message: false
+filters:
+  - _tema/divisor.lua
+format:
+  revealjs:
+    theme: [default, _tema/labmestre-revealjs.scss]
+    css: _tema/fontes.css
+    template-partials:
+      - _tema/title-slide.html
+    include-after-body: _tema/cronometro.html
+    logo: _tema/img/labmestre-assinatura-horizontal-cor.svg
+    footer: "Quarto no RStudio · Lab MESTRE UFU"
+    width: 1280
+    height: 720
+    margin: 0.06
+    slide-number: c
+    code-copy: true
+    code-line-numbers: false
+    highlight-style: github
+    preview-links: false
+    link-external-newwindow: true
+    transition: none
+    html-math-method: mathml
+    embed-resources: true
+    auto-stretch: false
+    fig-align: center
+---
+
+```{r}
+#| label: preparo
+#| include: false
+library(ggplot2)
+pinguins <- read.csv("dados/pinguins.csv")
+```
+
+## O que você vai produzir hoje
+
+::: {.cartoes .quatro}
+::: {.cartao}
+![](img/resultado-relatorio-html.png)
+
+[Relatório HTML]{.titulo}
+
+Abre no navegador, com sumário e código recolhível.
+:::
+
+::: {.cartao}
+![](img/resultado-relatorio-pdf.png)
+
+[Relatório PDF]{.titulo}
+
+Para imprimir ou enviar como anexo.
+:::
+
+::: {.cartao}
+![](img/resultado-slides-revealjs.png)
+
+[Slides HTML]{.titulo}
+
+Apresentação dinâmica, com gráfico interativo.
+:::
+
+::: {.cartao}
+![](img/resultado-slides-beamer.png)
+
+[Slides PDF]{.titulo}
+
+Apresentação estática, em beamer.
+:::
+:::
+
+Os quatro saem dos mesmos dados e de arquivos de texto que você mesmo vai escrever.
+
+::: {.notes}
+0:00. Boas-vindas. Dizer que ninguém precisa saber R: a primeira parte ensina o mínimo.
+:::
+
+## Roteiro
+
+| Início | Parte | Duração |
+|:------:|:------|:-------:|
+| 0:00 | Abertura e checagem da instalação | 15 min |
+| 0:15 | **1** · R e RStudio: o mínimo | 45 min |
+| 1:00 | Pausa | 10 min |
+| 1:10 | **2** · Relatório em HTML | 50 min |
+| 2:00 | **3** · Relatório em PDF | 35 min |
+| 2:35 | Pausa | 10 min |
+| 2:45 | **4** · Apresentações: revealjs e beamer | 55 min |
+| 3:40 | **5** · Identidade visual e compartilhamento | 20 min |
+
+::: {.notes}
+Os horários contam a partir do início do curso. Se a Parte 1 atrasar, encurtar o "Sua vez" da Parte 2 e a Parte 5.
+:::
+
+## Como vamos trabalhar
+
+::: {.cartoes .tres}
+::: {.cartao}
+[Faça junto]{.titulo}
+
+Eu digito devagar e você repete no seu computador. O código está nos slides, com botão de copiar.
+:::
+
+::: {.cartao}
+[Sua vez]{.titulo}
+
+Exercício curto, com cronômetro na tela. Dá para pedir ajuda a quem está ao lado.
+:::
+
+::: {.cartao}
+[Checkpoint]{.titulo}
+
+No fim de cada parte há um arquivo pronto. Se você se perdeu, abra o arquivo e continue dali.
+:::
+:::
+
+<br>
+
+- **Sinal verde** (post-it ou mão levantada): terminei, pode seguir.
+- **Sinal vermelho**: travei. Alguém vai até você.
+- Mensagens de erro fazem parte. Leia a mensagem antes de apagar o código.
+
+::: {.notes}
+Distribuir dois post-its por pessoa (verde e rosa) ou combinar outro sinal. Não avançar enquanto houver vermelho em mais de duas mesas.
+:::
+
+## Confira a instalação {.junto}
+
+Abra o **RStudio**. No painel **Console** (embaixo, à esquerda), digite uma linha de cada vez e aperte <kbd>Enter</kbd>:
+
+```{.r filename="Console"}
+library(rmarkdown)
+library(ggplot2)
+library(plotly)
+tinytex::is_tinytex()
+```
+
+- As três primeiras linhas não devem mostrar nada. A última deve responder `TRUE`.
+- Erro `there is no package called ...`? Rode:
+
+```{.r filename="Console"}
+install.packages(c("rmarkdown", "knitr", "ggplot2", "plotly", "tinytex"))
+```
+
+::: {.notes}
+Quem tiver FALSE na última linha ainda não tem o TinyTeX. Ele só será necessário na Parte 3 (PDF). Instalar agora na aba Terminal, que não trava o Console: quarto install tinytex. Se o Terminal não reconhecer o comando, rodar tinytex::install_tinytex() no Console durante a primeira pausa.
+:::
+
+## Baixe o material {.junto}
+
+1. Acesse **{{< meta materiais >}}** e baixe `minicurso-quarto.zip`.
+2. **Extraia** o arquivo (no Windows: botão direito › *Extrair tudo*).
+3. Entre na pasta extraída e dê dois cliques em `minicurso-quarto.Rproj`.
+
+::: {.cartoes}
+::: {.cartao}
+[O que tem na pasta]{.titulo}
+
+`dados/pinguins.csv` · os dados do curso<br>
+`checkpoints/` · arquivos prontos de cada parte<br>
+`extras/` · identidade visual (Parte 5)<br>
+`material/` · estes slides e a apostila<br>
+`minicurso-quarto.Rproj` · abre o projeto
+:::
+
+::: {.cartao}
+[Como saber se deu certo]{.titulo}
+
+O RStudio abre e mostra **minicurso-quarto** no canto superior direito. O painel **Files** mostra as pastas acima.
+:::
+:::
+
+::: {.callout-warning}
+## Não trabalhe dentro do .zip
+No Windows, abrir um arquivo sem extrair faz o RStudio trabalhar numa pasta temporária. Nada do que você salvar vai aparecer depois.
+:::
+
+::: {.notes}
+Até 0:15. Andar pela sala conferindo o canto superior direito do RStudio.
+:::
+
+# [Parte 1]{.sobretitulo} R e RStudio: o mínimo {.divisor}
+
+::: {.trilha}
+[1 · R e RStudio]{.atual} [2 · Relatório HTML]{} [3 · Relatório PDF]{} [4 · Apresentações]{} [5 · Identidade visual]{}
+:::
+
+::: {.notes}
+0:15 a 1:00. Objetivo: o suficiente de R para escrever blocos de código num relatório. Não é um curso de R.
+:::
+
+## R, RStudio e Quarto
+
+::: {.cartoes .tres}
+::: {.cartao}
+[R]{.titulo}
+
+A linguagem que faz as contas, lê os dados e desenha os gráficos.
+:::
+
+::: {.cartao}
+[RStudio]{.titulo}
+
+O programa onde você escreve, roda o código e vê os resultados. Usa o R por baixo.
+:::
+
+::: {.cartao}
+[Quarto]{.titulo}
+
+Junta texto, código e resultados num documento: relatório, PDF ou slides. Já vem com o RStudio.
+:::
+:::
+
+<br>
+
+Hoje você abre só o **RStudio**. Ele chama o R e o Quarto quando precisa.
+
+## As áreas do RStudio
+
+::: {.rstudio}
+::: {.painel}
+**Editor**
+[Source]{.aba}
+
+Onde você escreve scripts (`.R`) e documentos Quarto (`.qmd`). Só aparece quando há um arquivo aberto.
+:::
+
+::: {.painel}
+**Ambiente**
+[Environment · History]{.aba}
+
+Os objetos que você criou: dados, resultados, valores.
+:::
+
+::: {.painel .destaque}
+**Console**
+[Console · Terminal]{.aba}
+
+Onde o R executa os comandos e responde, inclusive com mensagens de erro.
+:::
+
+::: {.painel}
+**Arquivos e prévias**
+[Files · Plots · Packages · Help · Viewer]{.aba}
+
+Pastas do projeto, gráficos, ajuda e a prévia dos documentos.
+:::
+:::
+
+::: {.notes}
+Mostrar no RStudio de verdade cada área. Se alguém tiver só três painéis, é porque ainda não abriu nenhum arquivo: está certo.
+:::
+
+## O Console como calculadora {.junto}
+
+```{r}
+#| filename: Console
+#| results: hold
+2 + 2
+10 / 3
+sqrt(144)
+```
+
+- Digite e aperte <kbd>Enter</kbd>. O `[1]` indica o primeiro valor da resposta.
+- <kbd>↑</kbd> traz de volta o último comando.
+- O separador decimal é o **ponto**: `1.75`, e não `1,75`.
+
+## Guardar valores em objetos {.junto}
+
+```{r}
+#| filename: Console
+#| results: hold
+peso <- 72
+altura <- 1.75
+imc <- peso / altura^2
+imc
+```
+
+- `<-` guarda o valor à direita no nome à esquerda. Atalho: <kbd>Alt</kbd> <kbd>-</kbd> (Mac: <kbd>Option</kbd> <kbd>-</kbd>).
+- Os objetos aparecem no painel **Environment**.
+- Nomes não têm espaço nem acento: `imc`, `nota_final`, `massa_g`.
+
+## Vetores e funções {.junto}
+
+```{r}
+#| filename: Console
+#| results: hold
+notas <- c(7.5, 8, 6.5, 9, 10)
+mean(notas)
+round(mean(notas), 1)
+summary(notas)
+```
+
+- `c()` junta valores num **vetor**. `mean()` e `round()` são **funções**.
+- Os **argumentos** vão entre parênteses, separados por vírgula: `round(x, 1)`.
+- Ajuda de qualquer função: `?mean` no Console.
+
+## Erros comuns no começo
+
+| Você digitou | O R respondeu | O que fazer |
+|:--|:--|:--|
+| `Mean(notas)` | `could not find function "Mean"` | O R diferencia maiúsculas: `mean` |
+| `media(nota)` | `object 'nota' not found` | Confira o nome no **Environment** |
+| `c(7,5, 8)` | três valores: 7, 5 e 8 | Decimal com ponto: `7.5` |
+| `mean(notas` | um `+` no Console | Falta fechar algo. Complete ou aperte <kbd>Esc</kbd> |
+| `read.csv(“dados.csv”)` | `unexpected input` | Aspas curvas do Word. Use `"` |
+
+::: {.notes}
+Provocar um erro de propósito ao vivo (por exemplo, Mean) e ler a mensagem em voz alta. Mostrar que o erro não quebra nada.
+:::
+
+## Scripts: o caderno do R {.junto}
+
+1. [File › New File › R Script]{.caminho} (ou <kbd>Ctrl</kbd> <kbd>Shift</kbd> <kbd>N</kbd>)
+2. Escreva os comandos no editor, um por linha.
+3. Com o cursor na linha, aperte <kbd>Ctrl</kbd> <kbd>Enter</kbd> (Mac: <kbd>Cmd</kbd> <kbd>Enter</kbd>) para rodar.
+4. Salve com <kbd>Ctrl</kbd> <kbd>S</kbd> como `analise.R`.
+
+```{.r filename="analise.R"}
+# Linhas que começam com # são comentários: o R ignora
+notas <- c(7.5, 8, 6.5, 9, 10)
+mean(notas)
+```
+
+O Console é rascunho. O script guarda o que você fez e pode ser rodado de novo.
+
+::: {.notes}
+A partir daqui, todo o código da Parte 1 vai no analise.R. Conferir se todos salvaram na pasta do projeto (o painel Files deve mostrar analise.R).
+:::
+
+## Pacotes
+
+Pacotes acrescentam funções ao R. Funciona como um aplicativo no celular:
+
+::: {.cartoes}
+::: {.cartao}
+[Instalar: uma vez por computador]{.titulo}
+
+```{.r filename="Console"}
+install.packages("ggplot2")
+```
+Baixa da internet. Vocês já fizeram isso antes do curso.
+:::
+
+::: {.cartao}
+[Carregar: toda vez que abrir o R]{.titulo}
+
+```{.r filename="analise.R"}
+library(ggplot2)
+```
+Deixa as funções do pacote disponíveis nesta sessão.
+:::
+:::
+
+<br>
+
+`install.packages()` vai no Console. `library()` vai no script ou no documento.
+
+## Ler os dados {.junto}
+
+```{r}
+#| filename: analise.R
+#| results: hold
+pinguins <- read.csv("dados/pinguins.csv")
+head(pinguins, 4)
+nrow(pinguins)
+```
+
+- O caminho `"dados/pinguins.csv"` parte da pasta do projeto.
+- Dentro das aspas, aperte <kbd>Tab</kbd> para o RStudio completar o caminho.
+- `View(pinguins)` (com **V** maiúsculo) abre os dados como planilha.
+
+## Sobre os dados
+
+::: {.columns}
+::: {.column width="55%"}
+- **344 pinguins** de três espécies: Adélia, Barbicha e Gentoo
+- Três ilhas do arquipélago Palmer, na Antártica
+- Medidos entre 2007 e 2009
+
+[Dados de Gorman, Williams e Fraser (2014), distribuídos no pacote `palmerpenguins` (Horst, Hill e Gorman, 2020) e no R a partir da versão 4.5. Nomes traduzidos para o curso.]{.legenda}
+:::
+
+::: {.column width="45%"}
+| Coluna | Conteúdo |
+|:--|:--|
+| `especie` | Adélia, Barbicha, Gentoo |
+| `ilha` | Biscoe, Dream, Torgersen |
+| `bico_comp_mm` | comprimento do bico |
+| `bico_prof_mm` | profundidade do bico |
+| `nadadeira_mm` | comprimento da nadadeira |
+| `massa_g` | massa corporal |
+| `sexo` | fêmea, macho |
+| `ano` | 2007 a 2009 |
+:::
+:::
+
+## Uma coluna de cada vez {.junto}
+
+```{r}
+#| filename: analise.R
+#| results: hold
+mean(pinguins$massa_g)
+mean(pinguins$massa_g, na.rm = TRUE)
+table(pinguins$especie)
+```
+
+- `$` pega uma coluna: `pinguins$massa_g`.
+- `NA` é um valor faltante. Com um único `NA`, a média também vira `NA`.
+- `na.rm = TRUE` manda a função ignorar os faltantes.
+
+## O primeiro gráfico {.junto}
+
+::: {.columns}
+::: {.column width="44%"}
+```{.r filename="analise.R"}
+library(ggplot2)
+
+ggplot(pinguins,
+       aes(x = nadadeira_mm,
+           y = massa_g,
+           color = especie)) +
+  geom_point()
+```
+
+O gráfico aparece no painel **Plots**.
+:::
+
+::: {.column width="56%"}
+```{r}
+#| echo: false
+#| fig-width: 6
+#| fig-height: 4.6
+ggplot(pinguins, aes(x = nadadeira_mm, y = massa_g, color = especie)) +
+  geom_point()
+```
+:::
+:::
+
+::: {.notes}
+Ler o comando em voz alta: dos dados pinguins, ponha a nadadeira no eixo x, a massa no y, a cor pela espécie; desenhe pontos. O + liga as camadas e fica no fim da linha.
+:::
+
+## Como ler um ggplot
+
+```{.r}
+ggplot(pinguins, aes(x = nadadeira_mm, y = massa_g, color = especie)) +
+  geom_point()
+```
+
+<br>
+
+::: {.cartoes .tres}
+::: {.cartao}
+[Dados]{.titulo}
+
+`ggplot(pinguins, ...)`<br>
+de onde vêm os valores
+:::
+
+::: {.cartao}
+[Mapeamento]{.titulo}
+
+`aes(x = ..., y = ..., color = ...)`<br>
+qual coluna vai em cada eixo ou cor
+:::
+
+::: {.cartao}
+[Geometria]{.titulo}
+
+`geom_point()`, `geom_histogram()`, `geom_boxplot()`<br>
+a forma do gráfico
+:::
+:::
+
+<br>
+
+O `+` acrescenta camadas e precisa ficar **no fim** da linha, nunca no começo da seguinte.
+
+## Dois gráficos {.sua-vez}
+
+[5]{.cronometro}
+
+No seu `analise.R`, faça:
+
+1. Um **histograma** da massa (`massa_g`). Use `geom_histogram()` e só o eixo `x`.
+2. Um **boxplot** do comprimento do bico (`bico_comp_mm`) por espécie. Use `geom_boxplot()`, com `x = especie`.
+
+<br>
+
+Terminou antes? Troque `especie` por `ilha` no boxplot.
+
+::: {.notes}
+Clicar no cronômetro para iniciar. Circular pela sala. Erro mais comum: + no começo da linha.
+:::
+
+## Dois gráficos {.solucao}
+
+::: {.columns}
+::: {.column width="50%"}
+```{.r filename="analise.R"}
+ggplot(pinguins, aes(x = massa_g)) +
+  geom_histogram()
+```
+
+```{r}
+#| echo: false
+#| fig-width: 5
+#| fig-height: 3.4
+ggplot(pinguins, aes(x = massa_g)) +
+  geom_histogram()
+```
+:::
+
+::: {.column width="50%"}
+```{.r filename="analise.R"}
+ggplot(pinguins,
+       aes(x = especie, y = bico_comp_mm)) +
+  geom_boxplot()
+```
+
+```{r}
+#| echo: false
+#| fig-width: 5
+#| fig-height: 3.4
+ggplot(pinguins, aes(x = especie, y = bico_comp_mm)) +
+  geom_boxplot()
+```
+:::
+:::
+
+## Fim da Parte 1 {.checkpoint}
+
+Seu `analise.R` deve ter: as contas, os objetos, a leitura dos dados e os três gráficos.
+
+<br>
+
+::: {.cartoes}
+::: {.cartao}
+[Se você se perdeu]{.titulo}
+
+Abra `checkpoints/parte1-analise.R` no painel **Files**. Rode tudo com <kbd>Ctrl</kbd> <kbd>Shift</kbd> <kbd>Enter</kbd> (Mac: <kbd>Cmd</kbd> <kbd>Shift</kbd> <kbd>Enter</kbd>).
+:::
+
+::: {.cartao}
+[O que levar para a Parte 2]{.titulo}
+
+`library()` carrega pacotes, `read.csv()` lê os dados e `ggplot()` desenha. É só isso que vamos usar nos documentos.
+:::
+:::
+
+# Pausa {.divisor}
+
+10 minutos
+
+[10]{.cronometro .grande}
+
+# [Parte 2]{.sobretitulo} Relatório em HTML {.divisor}
+
+::: {.trilha}
+[1 · R e RStudio]{.feita} [2 · Relatório HTML]{.atual} [3 · Relatório PDF]{} [4 · Apresentações]{} [5 · Identidade visual]{}
+:::
+
+::: {.notes}
+1:10 a 2:00.
+:::
+
+## Por que não copiar e colar
+
+::: {.cartoes}
+::: {.cartao}
+[Do jeito comum]{.titulo}
+
+1. Roda a análise no R.
+2. Copia números e gráficos para o Word.
+3. Os dados mudam, ou alguém acha um erro.
+4. Refaz tudo, à mão, e torce para não esquecer nada.
+:::
+
+::: {.cartao .escuro}
+[Com Quarto]{.titulo}
+
+1. Escreve texto e código no mesmo arquivo `.qmd`.
+2. Clica em **Render**.
+3. Os dados mudam?
+4. Clica em **Render** de novo. Números, tabelas e gráficos se atualizam.
+:::
+:::
+
+## Como o Quarto funciona
+
+::: {.fluxo}
+::: {.passo}
+**relatorio.qmd**
+texto e código
+:::
+
+[→]{.seta}
+
+::: {.passo}
+**knitr**
+roda o código R
+:::
+
+[→]{.seta}
+
+::: {.passo}
+**Pandoc**
+monta o documento
+:::
+
+[→]{.seta}
+
+::: {.passo .saida}
+**HTML · PDF · Word · slides**
+o resultado
+:::
+:::
+
+<br>
+
+- Você só escreve o `.qmd` e aperta **Render**. O resto acontece sozinho.
+- O mesmo arquivo pode gerar vários formatos. Muda uma linha no cabeçalho.
+
+## Criar um documento Quarto {.junto}
+
+[File › New File › Quarto Document…]{.caminho}
+
+::: {.columns}
+::: {.column width="50%"}
+Na janela que abre:
+
+- **Title**: `Pinguins de Palmer`
+- **Author**: seu nome
+- **Format**: HTML
+- **Engine**: Knitr
+- Desmarque **Use visual markdown editor**
+- Clique em **Create**
+:::
+
+::: {.column width="50%"}
+::: {.callout-note}
+## Visual ou código?
+O editor visual parece o Word. Hoje vamos ver o código por trás, porque é ele que você precisa entender para resolver problemas. No fim da parte mostro o editor visual.
+:::
+:::
+:::
+
+## Salvar e renderizar {.junto}
+
+1. Salve com <kbd>Ctrl</kbd> <kbd>S</kbd> como **relatorio.qmd**, na pasta principal do projeto.
+2. Clique no botão **Render** (seta azul) ou aperte <kbd>Ctrl</kbd> <kbd>Shift</kbd> <kbd>K</kbd> (Mac: <kbd>Cmd</kbd> <kbd>Shift</kbd> <kbd>K</kbd>).
+3. O resultado abre no painel **Viewer** ou numa janela do navegador.
+
+<br>
+
+- No painel **Files** apareceu `relatorio.html`. Esse é o relatório.
+- Prefere ver dentro do RStudio? Clique na engrenagem ao lado de **Render** › *Preview in Viewer Pane*.
+
+::: {.callout-tip}
+Primeiro documento renderizado. Daqui para frente é só ir trocando o conteúdo.
+:::
+
+::: {.notes}
+Esperar todos os sinais verdes. Primeira renderização pode pedir para instalar pacotes: aceitar.
+:::
+
+## As três partes de um .qmd
+
+::: {.columns}
+::: {.column width="56%"}
+````{.markdown filename="relatorio.qmd"}
+---
+title: "Pinguins de Palmer"
+format: html
+---
+
+## Introdução
+
+Texto com **negrito** e *itálico*.
+
+```{{r}}
+mean(c(7.5, 8, 6.5))
+```
+````
+:::
+
+::: {.column width="44%"}
+::: {.cartao}
+[1. Cabeçalho YAML]{.titulo}
+
+Entre as duas linhas `---`. Diz título, autor e formato.
+:::
+
+::: {.cartao}
+[2. Texto em Markdown]{.titulo}
+
+Texto comum com marcações simples para títulos, listas e destaques.
+:::
+
+::: {.cartao}
+[3. Blocos de código]{.titulo}
+
+Entre ```` ```{r} ```` e ```` ``` ````. O R roda e o resultado entra no documento.
+:::
+:::
+:::
+
+## Comece do zero {.junto}
+
+Apague **tudo** abaixo do cabeçalho e deixe o YAML assim:
+
+```{.yaml filename="relatorio.qmd"}
+---
+title: "Pinguins de Palmer"
+author: "Seu Nome"
+date: today
+date-format: long
+lang: pt-BR
+format: html
+---
+```
+
+Renderize de novo.
+
+- `date: today` põe a data do dia em que você renderiza.
+- `lang: pt-BR` traduz o que o Quarto escreve sozinho: "Autor", "Figura", "Tabela".
+
+## Markdown: texto com marcações simples
+
+| Você escreve | Você vê |
+|:--|:--|
+| `## Introdução` | um título de seção |
+| `**344 pinguins**` | **344 pinguins** |
+| `*Pygoscelis adeliae*` | *Pygoscelis adeliae* |
+| `- massa corporal` | um item de lista |
+| `1. primeiro passo` | um item numerado |
+| `[site do Quarto](https://quarto.org)` | [site do Quarto](https://quarto.org) |
+| `$\bar{x}$` | uma fórmula: $\bar{x}$ |
+
+<br>
+
+Uma **linha em branco** separa parágrafos, títulos e listas. Sem ela, tudo gruda.
+
+## Escreva a introdução {.junto}
+
+````{.markdown filename="relatorio.qmd (abaixo do cabeçalho)"}
+## Introdução
+
+Este relatório analisa medidas de **344 pinguins** de três espécies,
+coletadas entre 2007 e 2009 no arquipélago Palmer, na Antártica.
+
+As variáveis principais são:
+
+- massa corporal (g);
+- comprimento da nadadeira (mm);
+- comprimento e profundidade do bico (mm).
+````
+
+Renderize e confira o título, o negrito e a lista.
+
+## O primeiro bloco de código {.junto}
+
+Logo abaixo do cabeçalho, insira um bloco com <kbd>Ctrl</kbd> <kbd>Alt</kbd> <kbd>I</kbd> (Mac: <kbd>Cmd</kbd> <kbd>Option</kbd> <kbd>I</kbd>):
+
+````{.markdown filename="relatorio.qmd"}
+```{{r}}
+#| label: setup
+#| message: false
+library(ggplot2)
+pinguins <- read.csv("dados/pinguins.csv")
+```
+````
+
+- As linhas `#|` são **opções** do bloco. `message: false` esconde avisos de carregamento.
+- O botão ▶ verde, no canto do bloco, roda só aquele bloco, sem renderizar.
+
+::: {.callout-important}
+## O documento não vê o seu Environment
+Cada renderização começa do zero. Tudo o que o relatório usa precisa estar dentro dele: `library()`, `read.csv()`, tudo.
+:::
+
+::: {.notes}
+Erro clássico: funciona no Console e dá "object not found" ao renderizar. É porque o objeto foi criado no Console e não no documento.
+:::
+
+## Um gráfico no relatório {.junto}
+
+::: {.columns}
+::: {.column width="52%"}
+````{.markdown filename="relatorio.qmd"}
+## Massa e nadadeira
+
+```{{r}}
+#| label: fig-massa
+#| fig-cap: "Massa corporal e
+#|   comprimento da nadadeira."
+#| warning: false
+ggplot(pinguins,
+       aes(x = nadadeira_mm,
+           y = massa_g,
+           color = especie)) +
+  geom_point() +
+  labs(x = "Nadadeira (mm)",
+       y = "Massa (g)",
+       color = "Espécie")
+```
+````
+:::
+
+::: {.column width="48%"}
+```{r}
+#| echo: false
+#| fig-width: 5.4
+#| fig-height: 4.2
+ggplot(pinguins, aes(x = nadadeira_mm, y = massa_g, color = especie)) +
+  geom_point() +
+  labs(x = "Nadadeira (mm)", y = "Massa (g)", color = "Espécie")
+```
+[Figura 1: Massa corporal e comprimento da nadadeira.]{.legenda}
+:::
+:::
+
+::: {.notes}
+Sem warning: false aparece "Removed 2 rows containing missing values": são os dois pinguins sem medida. Mostrar o aviso antes de escondê-lo.
+:::
+
+## Opções dos blocos
+
+Cada opção vai numa linha que começa com `#|`, no topo do bloco.
+
+| Opção | O que faz |
+|:--|:--|
+| `echo: false` | esconde o código e mostra só o resultado |
+| `eval: false` | mostra o código sem rodar |
+| `warning: false` | esconde avisos do R |
+| `message: false` | esconde mensagens (de pacotes, por exemplo) |
+| `include: false` | roda, mas não mostra nada |
+| `fig-cap: "..."` | legenda da figura |
+| `fig-width: 6` | largura do gráfico, em polegadas |
+| `label: fig-nome` | nome do bloco; `fig-` e `tbl-` permitem citar no texto |
+
+Para valer no documento inteiro, use o cabeçalho:
+
+```{.yaml}
+execute:
+  echo: false
+```
+
+## Números dentro do texto {.junto}
+
+````{.markdown filename="relatorio.qmd"}
+A amostra tem `r knitr::inline_expr("nrow(pinguins)")` pinguins. A massa média é
+`r knitr::inline_expr("round(mean(pinguins$massa_g, na.rm = TRUE))")` g.
+````
+
+<br>
+
+No relatório aparece:
+
+> A amostra tem `r nrow(pinguins)` pinguins. A massa média é `r round(mean(pinguins$massa_g, na.rm = TRUE))` g.
+
+<br>
+
+Se o arquivo de dados mudar, o texto muda junto na próxima renderização. Nenhum número digitado à mão.
+
+## Uma tabela {.junto}
+
+::: {.columns}
+::: {.column width="58%"}
+````{.markdown filename="relatorio.qmd"}
+```{{r}}
+#| label: tbl-medias
+#| tbl-cap: "Médias por espécie."
+medias <- aggregate(
+  cbind(massa_g, nadadeira_mm) ~ especie,
+  data = pinguins, FUN = mean)
+
+knitr::kable(medias, digits = 1,
+  col.names = c("Espécie", "Massa (g)",
+                "Nadadeira (mm)"))
+```
+````
+:::
+
+::: {.column width="42%"}
+```{r}
+#| echo: false
+medias <- aggregate(cbind(massa_g, nadadeira_mm) ~ especie,
+                    data = pinguins, FUN = mean)
+knitr::kable(medias, digits = 1,
+             col.names = c("Espécie", "Massa (g)", "Nadadeira (mm)"))
+```
+[Tabela 1: Médias por espécie.]{.legenda}
+
+<br>
+
+- `aggregate()`: a média de massa e nadadeira para cada espécie.
+- `knitr::kable()`: transforma o resultado numa tabela formatada.
+:::
+:::
+
+## Uma seção sobre os bicos {.sua-vez}
+
+[7]{.cronometro}
+
+No fim do `relatorio.qmd`, acrescente:
+
+1. Um título de seção `## Bicos`.
+2. Uma frase com o comprimento médio do bico calculado dentro do texto, com `` `r knitr::inline_expr("...")` `` seguido do código, como no slide anterior. Use `mean()` e `round()`.
+3. Um bloco com um **boxplot** de `bico_comp_mm` por espécie, com `label: fig-bicos` e uma legenda (`fig-cap`).
+
+<br>
+
+Renderize. Terminou antes? Acrescente `#| echo: false` ao bloco e veja a diferença.
+
+## Uma seção sobre os bicos {.solucao}
+
+````{.markdown filename="relatorio.qmd"}
+## Bicos
+
+O comprimento médio do bico é
+`r knitr::inline_expr("round(mean(pinguins$bico_comp_mm, na.rm = TRUE), 1)")` mm.
+
+```{{r}}
+#| label: fig-bicos
+#| fig-cap: "Comprimento do bico por espécie."
+#| warning: false
+ggplot(pinguins, aes(x = especie, y = bico_comp_mm)) +
+  geom_boxplot() +
+  labs(x = "Espécie", y = "Comprimento do bico (mm)")
+```
+````
+
+## Deixe o HTML mais útil {.junto}
+
+Troque `format: html` por:
+
+```{.yaml filename="relatorio.qmd (cabeçalho)"}
+format:
+  html:
+    toc: true
+    code-fold: true
+    embed-resources: true
+```
+
+| Opção | Efeito |
+|:--|:--|
+| `toc: true` | sumário ao lado do texto |
+| `code-fold: true` | código escondido, abre com um clique em "Código" |
+| `embed-resources: true` | tudo num único `.html`, bom para mandar por e-mail |
+
+## Erros de YAML
+
+O cabeçalho é exigente com espaços. Os erros mais comuns:
+
+::: {.columns}
+::: {.column width="50%"}
+```{.yaml filename="errado"}
+format:
+html:
+  toc:true
+```
+:::
+
+::: {.column width="50%"}
+```{.yaml filename="certo"}
+format:
+  html:
+    toc: true
+```
+:::
+:::
+
+- Cada nível entra **dois espaços** à direita. Não use <kbd>Tab</kbd>.
+- Depois dos dois-pontos vem **um espaço**: `toc: true`.
+- O cabeçalho abre e fecha com `---`, sozinho na linha.
+- A mensagem costuma dizer `YAML` e o número da linha. Comece por lá.
+
+## O editor visual
+
+- No alto do editor há dois botões: **Source** e **Visual**.
+- **Visual** mostra o documento formatado, como no Word: negrito, tabelas e listas aparecem prontos.
+- O arquivo é o mesmo. Dá para alternar quantas vezes quiser.
+- <kbd>Ctrl</kbd> <kbd>/</kbd> no modo visual abre um menu para inserir tabelas, imagens, blocos de código e equações.
+
+<br>
+
+::: {.callout-tip}
+Bom para escrever texto longo. Para opções de blocos e cabeçalho, o modo **Source** é mais claro.
+:::
+
+## Fim da Parte 2 {.checkpoint}
+
+::: {.columns}
+::: {.column width="55%"}
+![](img/resultado-relatorio-html.png){.captura}
+:::
+
+::: {.column width="45%"}
+::: {.cartao}
+[Se você se perdeu]{.titulo}
+
+Abra `checkpoints/parte2-relatorio.qmd`, renderize e continue nele.
+:::
+
+<br>
+
+::: {.cartao}
+[Por que o "../"?]{.titulo}
+
+O checkpoint está dentro de `checkpoints/`. Por isso o caminho é `"../dados/pinguins.csv"`: sobe uma pasta.
+:::
+:::
+:::
+
+# [Parte 3]{.sobretitulo} Relatório em PDF {.divisor}
+
+::: {.trilha}
+[1 · R e RStudio]{.feita} [2 · Relatório HTML]{.feita} [3 · Relatório PDF]{.atual} [4 · Apresentações]{} [5 · Identidade visual]{}
+:::
+
+::: {.notes}
+2:00 a 2:35.
+:::
+
+## Do HTML para o PDF {.junto}
+
+No cabeçalho, acrescente o formato `pdf` abaixo do `html`:
+
+```{.yaml filename="relatorio.qmd (cabeçalho)"}
+format:
+  html:
+    toc: true
+    code-fold: true
+    embed-resources: true
+  pdf:
+    toc: true
+    number-sections: true
+    papersize: a4
+    echo: false
+```
+
+- Clique na **setinha** ao lado de **Render** e escolha **Render PDF**.
+- `echo: false` dentro de `pdf:` esconde o código só no PDF.
+
+::: {.notes}
+A primeira renderização em PDF demora mais: o TinyTeX baixa pacotes de LaTeX que faltam. Precisa de internet.
+:::
+
+## O que muda no PDF
+
+| | HTML | PDF |
+|:--|:--|:--|
+| Abre em | navegador | leitor de PDF |
+| Página | contínua, se ajusta à tela | A4, com quebras de página |
+| Código recolhível | sim | não |
+| Gráficos interativos | sim | não |
+| Precisa de LaTeX | não | sim (TinyTeX) |
+| Bom para | ler na tela, compartilhar link | imprimir, anexar, entregar |
+
+<br>
+
+O conteúdo é o mesmo. Muda só a "embalagem".
+
+## Citar figuras e tabelas {.junto}
+
+Na seção **Massa e nadadeira**, escreva:
+
+````{.markdown filename="relatorio.qmd"}
+A @fig-massa mostra que pinguins com nadadeiras maiores tendem a ser
+mais pesados. A @tbl-medias resume as médias por espécie.
+````
+
+<br>
+
+No documento aparece: "A **Figura 1** mostra que... A **Tabela 1** resume...", com link.
+
+- Só funciona se o `label` começar com `fig-` ou `tbl-`.
+- A numeração é automática e acompanha o documento em HTML e em PDF.
+
+## Equações
+
+````{.markdown filename="relatorio.qmd"}
+As médias foram calculadas com
+
+$$
+\bar{x} = \frac{1}{n} \sum_{i=1}^{n} x_i ,
+$$ {#eq-media}
+
+em que $n$ é o número de pinguins com a medida disponível.
+````
+
+<br>
+
+As médias foram calculadas com
+
+$$
+\bar{x} = \frac{1}{n} \sum_{i=1}^{n} x_i ,
+$$
+
+- `$...$` no meio do texto, `$$...$$` em destaque. A sintaxe é a do LaTeX.
+- `{#eq-media}` dá nome à equação, para citar com `@eq-media`.
+
+## Ajustes comuns do PDF
+
+```{.yaml filename="relatorio.qmd (cabeçalho)"}
+  pdf:
+    toc: true
+    number-sections: true
+    papersize: a4
+    geometry:
+      - margin=2.5cm
+    fontsize: 11pt
+    echo: false
+```
+
+| Opção | Efeito |
+|:--|:--|
+| `geometry` | margens da página |
+| `fontsize` | tamanho da letra: 10pt, 11pt ou 12pt |
+| `number-sections` | numera as seções: 1, 1.1, 2... |
+| `toc` | sumário no início |
+
+## Se o PDF não sair
+
+| Mensagem ou sintoma | O que fazer |
+|:--|:--|
+| `No TeX installation was detected` | Console: `tinytex::install_tinytex()`. Depois, reinicie o RStudio |
+| Primeira renderização muito lenta | Normal: o TinyTeX está baixando pacotes. Precisa de internet |
+| `Unicode character ... not set up` | Tire emojis e símbolos especiais do texto |
+| `R$ 10` virou fórmula | Escreva `R\$ 10` |
+| `Permission denied` (Windows) | Feche o PDF aberto no leitor e renderize de novo |
+
+::: {.callout-tip}
+## Plano B: Typst
+`format: typst` também gera PDF, mas sem LaTeX. Vem junto com o Quarto e é bem mais rápido. Aceita `toc`, `papersize` e `margin`.
+:::
+
+## Outros formatos
+
+| Formato no YAML | Gera | Quando usar |
+|:--|:--|:--|
+| `html` | página web | ler na tela, compartilhar |
+| `pdf` | PDF via LaTeX | imprimir, entregar |
+| `typst` | PDF via Typst | PDF rápido, sem instalar LaTeX |
+| `docx` | Word | quando alguém precisa editar o arquivo |
+
+<br>
+
+Todos com o mesmo `.qmd`. Experimente `format: docx`: abre direto no Word.
+
+## O relatório em PDF {.sua-vez}
+
+[5]{.cronometro}
+
+1. Renderize o PDF pela setinha ao lado de **Render**.
+2. Cite a figura dos bicos no texto com `@fig-bicos`.
+3. Mude a margem para 2 cm.
+4. Terminou? Acrescente `docx: default` em `format:` e renderize em Word.
+
+::: {.notes}
+Quem não tiver TinyTeX funcionando: trocar pdf por typst e seguir. O resultado é parecido.
+:::
+
+## Fim da Parte 3 {.checkpoint}
+
+::: {.columns}
+::: {.column width="40%"}
+![](img/resultado-relatorio-pdf.png){.captura style="height: 470px; width: auto;"}
+:::
+
+::: {.column width="60%"}
+::: {.cartao}
+[Se você se perdeu]{.titulo}
+
+Abra `checkpoints/parte3-relatorio.qmd`. Ele tem os formatos HTML e PDF, as referências cruzadas e a equação.
+:::
+
+<br>
+
+::: {.cartao}
+[O que você já sabe fazer]{.titulo}
+
+Um relatório estatístico que se atualiza sozinho, em HTML e em PDF, a partir do mesmo arquivo.
+:::
+:::
+:::
+
+# Pausa {.divisor}
+
+10 minutos
+
+[10]{.cronometro .grande}
+
+# [Parte 4]{.sobretitulo} Apresentações: revealjs e beamer {.divisor}
+
+::: {.trilha}
+[1 · R e RStudio]{.feita} [2 · Relatório HTML]{.feita} [3 · Relatório PDF]{.feita} [4 · Apresentações]{.atual} [5 · Identidade visual]{}
+:::
+
+::: {.notes}
+2:45 a 3:40.
+:::
+
+## Duas maneiras de apresentar
+
+| | revealjs | beamer |
+|:--|:--|:--|
+| Gera | HTML | PDF |
+| Abre em | navegador | leitor de PDF |
+| Gráficos interativos | sim | não |
+| Notas do apresentador | sim, com a tecla <kbd>S</kbd> | não, por padrão |
+| Precisa de LaTeX | não | sim |
+| Bom para | aulas, oficinas, apresentações com código | congressos, bancas, quando pedem PDF |
+
+<br>
+
+Estes slides que você está vendo são revealjs, feitos com Quarto.
+
+## Criar a apresentação {.junto}
+
+[File › New File › Quarto Presentation…]{.caminho}
+
+- **Title**: `Pinguins de Palmer`
+- **Format**: Reveal JS
+- **Engine**: Knitr
+- Desmarque **Use visual markdown editor** e clique em **Create**
+
+<br>
+
+Salve como **apresentacao.qmd** na pasta principal e renderize. Use as setas do teclado para passar os slides.
+
+## Como o Quarto separa os slides
+
+::: {.columns}
+::: {.column width="55%"}
+````{.markdown}
+# Resultados
+
+## Massa
+
+Texto do slide.
+
+## Nadadeira
+
+Outro slide.
+
+---
+
+Slide sem título.
+````
+:::
+
+::: {.column width="45%"}
+| Você escreve | Vira |
+|:--|:--|
+| `# Título` | slide de seção |
+| `## Título` | slide novo, com título |
+| `---` | slide novo, sem título |
+
+<br>
+
+Todo o resto (texto, listas, blocos de código) vai para dentro do slide em que está.
+:::
+:::
+
+## Primeiros slides {.junto}
+
+Apague o conteúdo de exemplo e escreva:
+
+::: {.columns}
+::: {.column width="44%"}
+````{.markdown filename="apresentacao.qmd (início)"}
+---
+title: "Pinguins de Palmer"
+author: "Seu Nome"
+date: today
+date-format: long
+lang: pt-BR
+format: revealjs
+---
+````
+
+`include: false` roda o bloco, mas não mostra nada no slide. Bom para preparar os dados.
+:::
+
+::: {.column width="56%"}
+````{.markdown filename="apresentacao.qmd (continuação)"}
+```{{r}}
+#| label: setup
+#| include: false
+library(ggplot2)
+pinguins <- read.csv("dados/pinguins.csv")
+```
+
+## Os dados
+
+- 344 pinguins de três espécies
+- Arquipélago Palmer, na Antártica
+- Coletas entre 2007 e 2009
+````
+:::
+:::
+
+::: {.notes}
+include: false roda o bloco mas não mostra nada no slide. Ideal para preparar os dados.
+:::
+
+## Um slide com gráfico {.junto}
+
+::: {.columns}
+::: {.column width="50%"}
+````{.markdown filename="apresentacao.qmd"}
+## Massa e nadadeira
+
+```{{r}}
+#| echo: false
+#| warning: false
+ggplot(pinguins,
+       aes(x = nadadeira_mm,
+           y = massa_g,
+           color = especie)) +
+  geom_point()
+```
+````
+:::
+
+::: {.column width="50%"}
+```{r}
+#| echo: false
+#| fig-width: 5.2
+#| fig-height: 4
+ggplot(pinguins, aes(x = nadadeira_mm, y = massa_g, color = especie)) +
+  geom_point()
+```
+:::
+:::
+
+Em slides, quase sempre se usa `echo: false`: o público quer ver o gráfico, não o código.
+
+## Apresentar {.junto}
+
+Abra a apresentação no navegador e teste as teclas:
+
+| Tecla | Faz |
+|:--|:--|
+| <kbd>→</kbd> <kbd>←</kbd> ou <kbd>Espaço</kbd> | avança e volta |
+| <kbd>F</kbd> | tela cheia |
+| <kbd>S</kbd> | modo apresentador: notas, próximo slide e relógio |
+| <kbd>O</kbd> ou <kbd>Esc</kbd> | visão geral de todos os slides |
+| <kbd>E</kbd> | modo de impressão, para salvar em PDF |
+| <kbd>?</kbd> | lista de atalhos |
+
+O menu ☰ no canto inferior esquerdo lista os slides pelo título.
+
+## Listas que aparecem aos poucos {.junto}
+
+````{.markdown filename="apresentacao.qmd"}
+## Os dados
+
+::: {.incremental}
+- 344 pinguins de três espécies
+- Arquipélago Palmer, na Antártica
+- Coletas entre 2007 e 2009
+:::
+````
+
+<br>
+
+- `:::` abre e fecha uma **caixa**. O que vem entre chaves diz o tipo de caixa.
+- Para que todas as listas apareçam aos poucos: `incremental: true` no cabeçalho.
+
+## Duas colunas {.junto .compacto}
+
+````{.markdown filename="apresentacao.qmd"}
+## Massa por espécie
+
+:::: {.columns}
+
+::: {.column width="60%"}
+```{{r}}
+#| echo: false
+#| warning: false
+ggplot(pinguins, aes(x = especie, y = massa_g)) +
+  geom_boxplot()
+```
+:::
+
+::: {.column width="40%"}
+- Os Gentoo são os mais pesados.
+- Adélia e Barbicha têm massas parecidas.
+:::
+
+::::
+````
+
+::: {.notes}
+A caixa de fora tem quatro dois-pontos e as de dentro três, para o Quarto saber qual fecha qual.
+:::
+
+## Notas do apresentador {.junto}
+
+````{.markdown filename="apresentacao.qmd"}
+## Os dados
+
+::: {.incremental}
+- 344 pinguins de três espécies
+- Arquipélago Palmer, na Antártica
+- Coletas entre 2007 e 2009
+:::
+
+::: {.notes}
+Citar a fonte: Gorman, Williams e Fraser (2014).
+:::
+````
+
+<br>
+
+As notas não aparecem para o público. Aperte <kbd>S</kbd> na apresentação para ver. Se nada abrir, permita janelas pop-up no navegador.
+
+## Um gráfico interativo {.junto}
+
+::: {.columns}
+::: {.column width="46%"}
+````{.markdown filename="apresentacao.qmd"}
+## Massa e nadadeira
+
+```{{r}}
+#| echo: false
+#| warning: false
+g <- ggplot(pinguins,
+  aes(x = nadadeira_mm,
+      y = massa_g,
+      color = especie)) +
+  geom_point()
+
+plotly::ggplotly(g)
+```
+````
+
+Passe o mouse sobre os pontos. Clique na legenda. Arraste para dar zoom.
+:::
+
+::: {.column width="54%"}
+```{r}
+#| echo: false
+#| fig-width: 6.2
+#| fig-height: 4.3
+g <- ggplot(pinguins, aes(x = nadadeira_mm, y = massa_g, color = especie)) +
+  geom_point()
+plotly::ggplotly(g)
+```
+:::
+:::
+
+## Mais recursos do revealjs
+
+| Você escreve | Efeito |
+|:--|:--|
+| `## Título {.smaller}` | letra menor no slide inteiro |
+| `## Título {.scrollable}` | permite rolar um slide comprido |
+| `## Título {background-color="#0B1F3A"}` | cor de fundo do slide |
+| `::: {.fragment}` ... `:::` | trecho que aparece no próximo clique |
+| `![](foto.jpg){width="60%"}` | imagem com largura definida |
+| `[texto]{.fragment .highlight-red}` | destaca um trecho no clique |
+
+<br>
+
+Lista completa: [quarto.org/docs/presentations/revealjs](https://quarto.org/docs/presentations/revealjs/)
+
+## Opções da apresentação {.junto}
+
+```{.yaml filename="apresentacao.qmd (cabeçalho)"}
+format:
+  revealjs:
+    theme: simple
+    slide-number: true
+    footer: "Minicurso de Quarto no RStudio"
+```
+
+- Temas prontos: `default`, `simple`, `dark`, `serif`, `solarized`, `moon`, `night`, `sky`...
+- `slide-number` numera os slides. `footer` escreve um rodapé em todos.
+- Ative **Render on Save** (ao lado de Render): a prévia se atualiza toda vez que você salva.
+
+## Complete a apresentação {.sua-vez}
+
+[6]{.cronometro}
+
+1. Acrescente o slide **Duas colunas** com o boxplot e o texto, se ainda não fez.
+2. Crie um slide **Médias por espécie** com a tabela do relatório (`aggregate()` e `knitr::kable()`).
+3. Escreva uma nota do apresentador em algum slide e teste a tecla <kbd>S</kbd>.
+4. Terminou? Teste outros temas.
+
+## Mesmo conteúdo em PDF: beamer {.junto}
+
+Acrescente o formato `beamer` e renderize pela setinha › **Render Beamer**:
+
+```{.yaml filename="apresentacao.qmd (cabeçalho)"}
+format:
+  revealjs:
+    theme: simple
+    slide-number: true
+    footer: "Minicurso de Quarto no RStudio"
+  beamer:
+    aspectratio: 169
+    theme: Madrid
+```
+
+<br>
+
+Se você fez o gráfico interativo, vai aparecer este erro:
+
+```{.default}
+Functions that produce HTML output found in document targeting beamer output.
+```
+
+## Gráfico interativo só no HTML {.junto}
+
+O PDF não tem como mostrar um gráfico interativo. Troque a última linha do bloco:
+
+````{.markdown filename="apresentacao.qmd"}
+```{{r}}
+#| echo: false
+#| warning: false
+g <- ggplot(pinguins,
+  aes(x = nadadeira_mm, y = massa_g, color = especie)) +
+  geom_point()
+
+# Gráfico interativo no HTML; gráfico comum no PDF
+if (knitr::is_html_output()) plotly::ggplotly(g) else g
+```
+````
+
+<br>
+
+Leia como: **se** a saída for HTML, use o `ggplotly(g)`; **senão**, use o gráfico `g` comum.
+
+## O resultado em beamer
+
+::: {.columns}
+::: {.column width="62%"}
+![](img/resultado-slides-beamer.png){.captura}
+:::
+
+::: {.column width="38%"}
+- `incremental` e colunas funcionam no beamer.
+- As notas do apresentador são ignoradas.
+- Temas: `Madrid`, `Warsaw`, `Boadilla`, `Singapore`, `default`...
+- `aspectratio: 169` deixa o slide no formato de tela larga.
+:::
+:::
+
+## Plano B: revealjs em PDF pelo navegador
+
+Sem LaTeX, ou para ter um PDF com o visual do revealjs:
+
+1. Abra a apresentação no **Chrome** ou no **Edge**.
+2. Aperte <kbd>E</kbd> para entrar no modo de impressão.
+3. <kbd>Ctrl</kbd> <kbd>P</kbd> › **Salvar como PDF**.
+4. Em mais opções: orientação **paisagem**, margens **nenhuma** e marque **gráficos de plano de fundo**.
+
+<br>
+
+Gráficos interativos viram imagens fixas, como no beamer.
+
+## Seus slides em PDF {.sua-vez}
+
+[5]{.cronometro}
+
+1. Renderize o beamer.
+2. Troque o tema do beamer por `Warsaw` ou `Boadilla` e renderize de novo.
+3. Terminou? Gere um PDF do revealjs pelo navegador e compare os dois.
+
+## Fim da Parte 4 {.checkpoint}
+
+::: {.columns}
+::: {.column width="55%"}
+![](img/resultado-slides-revealjs.png){.captura}
+:::
+
+::: {.column width="45%"}
+::: {.cartao}
+[Se você se perdeu]{.titulo}
+
+Abra `checkpoints/parte4-apresentacao.qmd`. Ele gera revealjs e beamer, com o gráfico interativo só no HTML.
+:::
+:::
+:::
+
+# [Parte 5]{.sobretitulo} Identidade visual e compartilhamento {.divisor}
+
+::: {.trilha}
+[1 · R e RStudio]{.feita} [2 · Relatório HTML]{.feita} [3 · Relatório PDF]{.feita} [4 · Apresentações]{.feita} [5 · Identidade visual]{.atual}
+:::
+
+::: {.notes}
+3:40 a 4:00. Se o tempo estiver curto, fazer só o primeiro slide desta parte junto e mostrar o resto.
+:::
+
+## Identidade visual num arquivo {.junto}
+
+O arquivo `extras/labmestre.yml` guarda as cores, as fontes e o logo do Lab MESTRE. Acrescente uma linha ao cabeçalho:
+
+```{.yaml filename="relatorio.qmd e apresentacao.qmd (cabeçalho)"}
+brand: extras/labmestre.yml
+```
+
+Na apresentação, apague a linha `theme: simple`: o tema tem fontes próprias.
+
+::: {.columns}
+::: {.column width="50%"}
+![](img/resultado-marca-html.png){.captura style="height: 255px; width: auto;"}
+:::
+
+::: {.column width="50%"}
+![](img/resultado-marca-revealjs.png){.captura style="height: 255px; width: auto;"}
+:::
+:::
+
+::: {.notes}
+As fontes vêm do site do Lab: precisa de internet. A identidade se aplica ao HTML e ao revealjs. Para PDF e beamer é preciso mexer no LaTeX, assunto para outro curso.
+:::
+
+## Como é um arquivo de marca
+
+```{.yaml filename="extras/labmestre.yml (trecho)"}
+color:
+  palette:
+    azul-profundo: "#0B1F3A"
+    azul-petroleo: "#1E5F74"
+    ciano: "#3DD6D0"
+  foreground: grafite
+  primary: azul-petroleo
+typography:
+  headings:
+    family: Montserrat
+    color: azul-profundo
+logo:
+  small: simbolo
+```
+
+Para o seu grupo ou empresa, copie o arquivo e troque as cores, as fontes e o logo. O formato se chama **brand.yml**: [quarto.org/docs/authoring/brand.html](https://quarto.org/docs/authoring/brand.html)
+
+## Compartilhar o resultado
+
+::: {.cartoes .tres}
+::: {.cartao}
+[Um arquivo só]{.titulo}
+
+Com `embed-resources: true`, o `.html` leva tudo junto: imagens, estilos e gráficos. Dá para mandar por e-mail, WhatsApp ou Moodle.
+:::
+
+::: {.cartao}
+[PDF]{.titulo}
+
+O `.pdf` é um arquivo comum. Funciona em qualquer computador.
+:::
+
+::: {.cartao}
+[Na internet]{.titulo}
+
+Quarto Pub (gratuito), GitHub Pages ou o site da sua instituição. No Terminal: `quarto publish quarto-pub relatorio.qmd`.
+:::
+:::
+
+<br>
+
+Os arquivos `.qmd` são texto puro. Guarde-os junto com os dados: com eles, qualquer pessoa refaz o relatório.
+
+## Resumo: um arquivo, vários formatos
+
+| Quero... | No cabeçalho |
+|:--|:--|
+| relatório para ler na tela | `format: html` |
+| relatório para imprimir ou entregar | `format: pdf` (ou `typst`) |
+| relatório que outra pessoa vai editar | `format: docx` |
+| slides no navegador | `format: revealjs` |
+| slides em PDF | `format: beamer` |
+| tudo isso de uma vez | vários formatos dentro de `format:` |
+
+<br>
+
+E em todos: texto em Markdown, blocos de código R e opções com `#|`.
+
+## Para continuar estudando
+
+- Guia do Quarto: [quarto.org/docs/guide](https://quarto.org/docs/guide/)
+- Apresentações revealjs: [quarto.org/docs/presentations/revealjs](https://quarto.org/docs/presentations/revealjs/)
+- Apresentações beamer: [quarto.org/docs/presentations/beamer.html](https://quarto.org/docs/presentations/beamer.html)
+- Folha de consulta do Quarto (Posit): [rstudio.github.io/cheatsheets](https://rstudio.github.io/cheatsheets/)
+- *R para Ciência de Dados*, 2ª edição em português: [cienciadedatos.github.io/pt-r4ds](https://cienciadedatos.github.io/pt-r4ds/)
+- A apostila do curso traz a instalação, os atalhos e as opções mais usadas.
+
+<br>
+
+Próximos passos com Quarto: citações com `bibliography`, painéis com `format: dashboard`, sites e livros com projetos Quarto.
+
+# Obrigado {.divisor .final}
+
+::: {.contato}
+Prof. Dr. Matheus B. Guerrero<br>
+[matheusguerrero@ufu.br](mailto:matheusguerrero@ufu.br) · [labmestreufu.com.br](https://labmestreufu.com.br)
+:::
+
+![](_tema/img/labmestre-assinatura-horizontal-negativo.svg)

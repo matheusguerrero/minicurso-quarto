@@ -1,0 +1,75 @@
+# Identidade visual do Lab MESTRE UFU no formato brand.yml
+# (cores e fontes do Manual da Marca v1.2).
+#
+# Como usar: no cabeçalho YAML do seu documento, acrescente a linha
+#
+#   brand: extras/labmestre.yml
+#
+# O Quarto aplica as cores, as fontes e o logo em documentos HTML
+# e em slides revealjs. Nos slides, apague a linha "theme:", porque
+# o tema tem fontes próprias que se sobrepõem às da marca.
+
+meta:
+  name: Lab MESTRE UFU
+  link: https://labmestreufu.com.br
+
+logo:
+  images:
+    simbolo: labmestre-simbolo.svg
+    assinatura: labmestre-assinatura.svg
+  small: simbolo
+  medium: assinatura
+  large: assinatura
+
+color:
+  palette:
+    azul-profundo: "#0B1F3A"
+    azul-petroleo: "#1E5F74"
+    ciano: "#3DD6D0"
+    dourado: "#D9B44A"
+    branco-gelo: "#F5F7FA"
+    grafite: "#2E3440"
+  foreground: grafite
+  background: "#FFFFFF"
+  primary: azul-petroleo
+  secondary: azul-profundo
+  tertiary: ciano
+  light: branco-gelo
+  dark: azul-profundo
+
+typography:
+  # Fontes do Manual da Marca (licença OFL), servidas pelo site do Lab.
+  # É preciso estar conectado à internet para vê-las.
+  # O nome "SourceSans3" vai sem espaços: no CSS, um nome com espaço
+  # seguido de número ("Source Sans 3") precisaria de aspas.
+  fonts:
+    - family: Montserrat
+      source: file
+      files:
+        - path: https://labmestreufu.com.br/assets/fonts/Montserrat-SemiBold.woff2
+          weight: 600
+        - path: https://labmestreufu.com.br/assets/fonts/Montserrat-Bold.woff2
+          weight: 700
+    - family: SourceSans3
+      source: file
+      files:
+        - path: https://labmestreufu.com.br/assets/fonts/SourceSans3-Regular.woff2
+          weight: 400
+        - path: https://labmestreufu.com.br/assets/fonts/SourceSans3-It.woff2
+          weight: 400
+          style: italic
+        - path: https://labmestreufu.com.br/assets/fonts/SourceSans3-Semibold.woff2
+          weight: 600
+    - family: JetBrains Mono
+      source: file
+      files:
+        - path: https://labmestreufu.com.br/assets/fonts/JetBrainsMono-Regular.woff2
+          weight: 400
+  base: SourceSans3
+  headings:
+    family: Montserrat
+    weight: 600
+    color: azul-profundo
+  monospace: JetBrains Mono
+  link:
+    color: azul-petroleo

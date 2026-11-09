@@ -1,0 +1,638 @@
+/*-- scss:defaults --*/
+
+// ===============================================================
+// Lab MESTRE UFU · tema para slides revealjs
+// Cores e tipografia: Manual da Marca v1.2 (pp. 9, 10 e 13)
+// ===============================================================
+$lm-profundo: #0B1F3A;   // títulos, fundos da capa e das divisórias
+$lm-petroleo: #1E5F74;   // subtítulos, links, rótulos
+$lm-ciano:    #3DD6D0;   // fio sob os títulos, destaques em fundo escuro
+$lm-dourado:  #D9B44A;   // só para o que é extremo (aqui: fim do cronômetro)
+$lm-gelo:     #F5F7FA;   // fundos claros (código, cartões)
+$lm-grafite:  #2E3440;   // texto corrido
+$lm-apoio:    #5B6575;   // legendas e rodapé
+$lm-linha:    #E2E7EE;   // bordas finas
+
+$font-family-sans-serif: SourceSans3, Arial, sans-serif;  // sem espaço: "Source Sans 3" sem aspas invalida a regra
+$font-family-monospace: "JetBrains Mono", Consolas, "Courier New", monospace;
+
+$presentation-font-size-root: 28px;
+$presentation-line-height: 1.4;
+$presentation-heading-font: "Montserrat", Arial, sans-serif;
+$presentation-heading-color: $lm-profundo;
+$presentation-heading-font-weight: 600;
+$presentation-heading-line-height: 1.15;
+$presentation-heading-letter-spacing: -0.01em;
+$presentation-heading-text-transform: none;
+$presentation-h1-font-size: 1.9em;
+$presentation-h2-font-size: 1.4em;
+$presentation-h3-font-size: 1.0em;
+$presentation-h4-font-size: 0.9em;
+$presentation-title-slide-text-align: left;
+
+$body-bg: #FFFFFF;
+$body-color: $lm-grafite;
+$link-color: $lm-petroleo;
+$selection-bg: #BFF2EF;
+$selection-color: $lm-profundo;
+
+$code-color: $lm-petroleo;
+$code-bg: $lm-gelo;
+$code-block-bg: $lm-gelo;
+$code-block-border-color: $lm-linha;
+$code-block-font-size: 0.7em;
+
+$callout-color-note: $lm-petroleo;
+$callout-color-tip: $lm-ciano;
+$callout-color-important: $lm-profundo;
+$callout-color-caution: $lm-dourado;
+$callout-color-warning: $lm-dourado;
+
+/*-- scss:rules --*/
+
+// ---------------------------------------------------------------
+// Títulos: Montserrat SemiBold em Azul Profundo com fio ciano
+// ---------------------------------------------------------------
+.reveal .slides section h2 {
+  margin-bottom: 0.75em;
+}
+
+.reveal .slides section h2::after {
+  content: "";
+  display: block;
+  width: 1.6em;
+  height: 5px;
+  margin-top: 0.38em;
+  border-radius: 3px;
+  background: $lm-ciano;
+}
+
+.reveal .slides section h3 {
+  color: $lm-petroleo;
+  margin-bottom: 0.4em;
+}
+
+// Rótulos acima do título: indicam o tipo de atividade do slide
+.reveal .slides section.junto h2::before,
+.reveal .slides section.sua-vez h2::before,
+.reveal .slides section.checkpoint h2::before,
+.reveal .slides section.solucao h2::before {
+  display: block;
+  margin-bottom: 0.6em;
+  padding-left: 2.6em;
+  font-size: 0.36em;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  line-height: 1.6;
+  text-transform: uppercase;
+  color: $lm-petroleo;
+  background: linear-gradient($lm-ciano, $lm-ciano) left center / 1.9em 2px no-repeat;
+}
+
+.reveal .slides section.junto h2::before { content: "Faça junto"; }
+.reveal .slides section.sua-vez h2::before { content: "Sua vez"; background-image: linear-gradient($lm-dourado, $lm-dourado); }
+.reveal .slides section.solucao h2::before { content: "Uma solução"; }
+.reveal .slides section.checkpoint h2::before { content: "Checkpoint"; background-image: linear-gradient($lm-petroleo, $lm-petroleo); }
+
+// ---------------------------------------------------------------
+// Capa (partial _tema/title-slide.html)
+// ---------------------------------------------------------------
+#title-slide.capa {
+  text-align: left;
+}
+
+#title-slide .capa-assinatura {
+  display: block;
+  height: 66px;
+  width: auto;
+  max-height: none;
+  margin: 0 0 1.5em 0;
+}
+
+#title-slide h1.title {
+  max-width: 17em;
+  margin: 0 0 0.35em 0;
+  color: #FFFFFF;
+  font-size: 1.8em;
+  font-weight: 600;
+  line-height: 1.15;
+}
+
+#title-slide .subtitle {
+  margin: 0 0 1.1em 0;
+  color: $lm-ciano;
+  font-family: $presentation-heading-font;
+  font-size: 0.85em;
+  font-weight: 500;
+}
+
+#title-slide .capa-autoria {
+  margin: 0;
+  color: rgba(245, 247, 250, 0.82);
+  font-size: 0.68em;
+}
+
+#title-slide .capa-barra {
+  display: block;
+  height: 54px;
+  width: auto;
+  max-height: none;
+  margin: 2.4em 0 0 0;
+}
+
+// ---------------------------------------------------------------
+// Divisórias de parte (filtro _tema/divisor.lua)
+// ---------------------------------------------------------------
+.reveal .slides section.divisor {
+  text-align: left;
+}
+
+.reveal .slides section.divisor h1 {
+  color: #FFFFFF;
+  font-size: 1.9em;
+  max-width: 15em;
+}
+
+.reveal .slides section.divisor h1::after {
+  content: "";
+  display: block;
+  width: 1.6em;
+  height: 6px;
+  margin-top: 0.35em;
+  border-radius: 3px;
+  background: $lm-ciano;
+}
+
+.reveal .slides section.divisor h1 .sobretitulo {
+  display: block;
+  margin-bottom: 0.7em;
+  font-size: 0.3em;
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: $lm-ciano;
+}
+
+.reveal .slides section.divisor p {
+  color: rgba(245, 247, 250, 0.85);
+}
+
+// Trilha do curso: em que parte estamos
+.reveal .trilha {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45em;
+  margin-top: 1.6em;
+}
+
+.reveal .trilha span {
+  padding: 0.3em 0.8em;
+  border: 1px solid rgba(245, 247, 250, 0.28);
+  border-radius: 999px;
+  color: rgba(245, 247, 250, 0.6);
+  font-family: $presentation-heading-font;
+  font-size: 0.5em;
+  font-weight: 500;
+}
+
+.reveal .trilha span.feita {
+  color: rgba(245, 247, 250, 0.85);
+  border-color: rgba(61, 214, 208, 0.55);
+}
+
+.reveal .trilha span.atual {
+  background: $lm-ciano;
+  border-color: $lm-ciano;
+  color: $lm-profundo;
+  font-weight: 600;
+}
+
+// Logo, rodapé e número do slide (Manual, p. 13: assinatura no rodapé)
+.reveal .slide-logo {
+  left: 64px;
+  right: auto;
+  bottom: 10px;
+  max-height: 34px !important;
+  height: 34px;
+}
+
+.reveal .footer {
+  color: $lm-apoio;
+  font-size: 0.42em;
+}
+
+.reveal .slide-number {
+  color: $lm-apoio;
+  background: transparent;
+  font-family: $font-family-monospace;
+  font-size: 0.5em;
+}
+
+.reveal.has-dark-background .slide-logo,
+.reveal.has-dark-background .footer {
+  display: none !important;
+}
+
+.reveal.has-dark-background .slide-number {
+  color: rgba(245, 247, 250, 0.6);
+}
+
+.reveal .progress {
+  color: $lm-ciano;
+}
+
+// ---------------------------------------------------------------
+// Texto, listas e tabelas
+// ---------------------------------------------------------------
+.reveal .slides section ul,
+.reveal .slides section ol {
+  margin-left: 1.1em;
+}
+
+.reveal .slides section li {
+  margin-bottom: 0.25em;
+}
+
+.reveal .slides section li::marker {
+  color: $lm-petroleo;
+}
+
+.reveal table {
+  font-size: 0.78em;
+}
+
+.reveal table th {
+  color: $lm-profundo;
+  font-family: $presentation-heading-font;
+  font-weight: 600;
+  font-size: 0.92em;
+  border-bottom: 2px solid $lm-petroleo !important;
+}
+
+.reveal table td {
+  border-bottom: 1px solid $lm-linha;
+  vertical-align: top;
+}
+
+.reveal .pequeno {
+  font-size: 0.75em;
+}
+
+.reveal .apoio,
+.reveal .legenda {
+  color: $lm-apoio;
+}
+
+.reveal .legenda {
+  font-size: 0.6em;
+}
+
+.reveal .callout {
+  font-size: 0.75em;
+}
+
+// ---------------------------------------------------------------
+// Código
+// ---------------------------------------------------------------
+.reveal div.sourceCode {
+  border: 1px solid $lm-linha;
+  border-left: 4px solid $lm-petroleo;
+  border-radius: 8px;
+}
+
+.reveal div.sourceCode pre {
+  margin: 0;
+}
+
+.reveal pre code {
+  line-height: 1.45;
+}
+
+// Sem ligaduras: "<-" e "!=" aparecem como o participante deve digitar
+.reveal code,
+.reveal pre,
+.reveal kbd,
+.reveal .caminho {
+  font-variant-ligatures: none;
+  font-feature-settings: "liga" 0, "calt" 0;
+}
+
+// Slides com código longo: {.compacto} no título
+.reveal .slides section.compacto div.sourceCode pre {
+  font-size: 0.6em;
+}
+
+// Nome do arquivo ou do lugar onde se digita (filename="Console", etc.)
+.reveal .code-with-filename .code-with-filename-file {
+  background: $lm-profundo;
+  border-radius: 8px 8px 0 0;
+  padding: 0.25em 0.8em;
+}
+
+.reveal .code-with-filename .code-with-filename-file pre {
+  margin: 0;
+  color: #FFFFFF;
+  font-family: $font-family-monospace;
+  font-size: 0.45em;
+  letter-spacing: 0.04em;
+}
+
+.reveal .code-with-filename div.sourceCode {
+  border-top-left-radius: 0;
+  border-top-right-radius: 0;
+  margin-top: 0;
+}
+
+// Saída do R: cartão branco com borda ciano
+.reveal .cell-output pre,
+.reveal .cell-output-stdout pre {
+  box-sizing: border-box;
+  width: 100%;
+  margin: 0.2em 0 0.5em 0;
+  padding: 0.45em 0.8em;
+  background: #FFFFFF;
+  border: 1px solid $lm-linha;
+  border-left: 4px solid $lm-ciano;
+  border-radius: 8px;
+  box-shadow: none;
+  font-size: 0.62em;
+}
+
+.reveal .cell-output pre code {
+  color: $lm-grafite;
+  background: transparent;
+}
+
+// Código dentro do texto
+.reveal p code,
+.reveal li code,
+.reveal td code {
+  padding: 0.05em 0.3em;
+  border-radius: 4px;
+  font-size: 0.85em;
+}
+
+// Teclas e caminhos de menu
+.reveal kbd {
+  display: inline-block;
+  padding: 0.08em 0.42em;
+  border: 1px solid #C9D1DC;
+  border-bottom-width: 3px;
+  border-radius: 6px;
+  background: #FFFFFF;
+  color: $lm-profundo;
+  font-family: $font-family-monospace;
+  font-size: 0.66em;
+  line-height: 1.3;
+  vertical-align: 0.08em;
+}
+
+.reveal .caminho {
+  padding: 0.08em 0.45em;
+  border: 1px solid $lm-linha;
+  border-radius: 6px;
+  background: $lm-gelo;
+  color: $lm-profundo;
+  font-family: $font-family-monospace;
+  font-size: 0.72em;
+  white-space: nowrap;
+}
+
+// ---------------------------------------------------------------
+// Cartões e caixas
+// ---------------------------------------------------------------
+.reveal .cartoes {
+  display: grid;
+  grid-template-columns: repeat(var(--colunas, 2), minmax(0, 1fr));
+  gap: 0.7em;
+}
+
+.reveal .cartoes.tres { --colunas: 3; }
+.reveal .cartoes.quatro { --colunas: 4; }
+
+.reveal .cartao {
+  padding: 0.75em 0.95em;
+  border: 1px solid $lm-linha;
+  border-top: 4px solid $lm-ciano;
+  border-radius: 10px;
+  background: $lm-gelo;
+  font-size: 0.78em;
+}
+
+// Título do cartão. Não use ### dentro de cartões: o Pandoc transforma
+// o cartão numa <section> e o revealjs passa a tratá-lo como slide.
+.reveal .cartao .titulo {
+  display: block;
+  margin: 0 0 0.15em 0;
+  color: $lm-profundo;
+  font-family: $presentation-heading-font;
+  font-size: 1.05em;
+  font-weight: 600;
+  line-height: 1.25;
+}
+
+.reveal .cartao p {
+  margin: 0 0 0.35em 0;
+}
+
+.reveal .cartao p:last-child {
+  margin-bottom: 0;
+}
+
+.reveal .cartao img {
+  display: block;
+  width: 100%;
+  max-width: none;
+  max-height: none;
+  aspect-ratio: 16 / 10;
+  object-fit: cover;
+  object-position: top;
+  margin: 0 0 0.6em 0;
+  border: 1px solid $lm-linha;
+  border-radius: 6px;
+}
+
+.reveal img.captura {
+  border: 1px solid $lm-linha;
+  border-radius: 8px;
+  margin: 0;
+}
+
+.reveal .cartao.escuro {
+  background: $lm-profundo;
+  border-color: $lm-profundo;
+  border-top-color: $lm-ciano;
+  color: rgba(245, 247, 250, 0.9);
+}
+
+.reveal .cartao.escuro .titulo {
+  color: #FFFFFF;
+}
+
+// Esquema das áreas do RStudio
+.reveal .rstudio {
+  display: grid;
+  grid-template-columns: 1.25fr 1fr;
+  grid-template-rows: 1fr 1fr;
+  gap: 8px;
+  height: 430px;
+  padding: 8px;
+  border-radius: 12px;
+  background: #DDE3EA;
+}
+
+.reveal .rstudio .painel {
+  padding: 0.6em 0.8em;
+  border-radius: 8px;
+  background: #FFFFFF;
+  font-size: 0.62em;
+  line-height: 1.35;
+}
+
+.reveal .rstudio .painel p {
+  margin: 0 0 0.3em 0;
+}
+
+.reveal .rstudio .painel strong {
+  display: block;
+  margin-bottom: 0.2em;
+  color: $lm-profundo;
+  font-family: $presentation-heading-font;
+  font-size: 1.25em;
+}
+
+.reveal .rstudio .painel .aba {
+  color: $lm-apoio;
+  font-family: $font-family-monospace;
+  font-size: 0.85em;
+}
+
+.reveal .rstudio .painel.destaque {
+  outline: 3px solid $lm-ciano;
+  outline-offset: -3px;
+}
+
+// Fluxo de renderização (.qmd -> knitr -> Pandoc -> formatos)
+.reveal .fluxo {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4em;
+  margin: 1em 0;
+}
+
+.reveal .fluxo .passo {
+  padding: 0.55em 0.9em;
+  border: 1px solid $lm-linha;
+  border-radius: 10px;
+  background: $lm-gelo;
+  text-align: center;
+  font-size: 0.72em;
+  line-height: 1.3;
+}
+
+.reveal .fluxo .passo strong {
+  display: block;
+  color: $lm-profundo;
+  font-family: $presentation-heading-font;
+}
+
+.reveal .fluxo .passo.saida {
+  background: $lm-profundo;
+  border-color: $lm-profundo;
+  color: rgba(245, 247, 250, 0.9);
+}
+
+.reveal .fluxo .passo.saida strong {
+  color: #FFFFFF;
+}
+
+.reveal .fluxo .seta {
+  color: $lm-petroleo;
+  font-size: 1.1em;
+}
+
+// ---------------------------------------------------------------
+// Cronômetro dos exercícios (_tema/cronometro.html)
+// ---------------------------------------------------------------
+.reveal .slides section .cronometro {
+  position: absolute;
+  top: 0;
+  right: 0;
+  padding: 0.25em 0.8em;
+  border: 2px solid $lm-petroleo;
+  border-radius: 999px;
+  background: #FFFFFF;
+  color: $lm-petroleo;
+  font-family: $font-family-monospace;
+  font-size: 0.85em;
+  cursor: pointer;
+  user-select: none;
+}
+
+.reveal .slides section .cronometro::before {
+  content: "▶ ";
+  font-size: 0.75em;
+}
+
+.reveal .slides section .cronometro.rodando::before {
+  content: "❚❚ ";
+}
+
+.reveal .slides section .cronometro.rodando {
+  background: $lm-petroleo;
+  color: #FFFFFF;
+}
+
+.reveal .slides section .cronometro.ultimo-minuto {
+  border-color: $lm-profundo;
+  background: $lm-profundo;
+  color: $lm-ciano;
+}
+
+.reveal .slides section .cronometro.fim {
+  border-color: $lm-dourado;
+  background: $lm-dourado;
+  color: $lm-profundo;
+}
+
+.reveal .slides section .cronometro.grande {
+  position: static;
+  display: inline-block;
+  margin-top: 0.6em;
+  border-color: $lm-ciano;
+  background: transparent;
+  color: $lm-ciano;
+  font-size: 1.4em;
+}
+
+.reveal .slides section .cronometro.grande.rodando {
+  background: $lm-ciano;
+  color: $lm-profundo;
+}
+
+// ---------------------------------------------------------------
+// Slide final
+// ---------------------------------------------------------------
+.reveal .slides section.final {
+  text-align: left;
+}
+
+.reveal .slides section.final h1 {
+  color: #FFFFFF;
+}
+
+.reveal .slides section.final .contato {
+  color: rgba(245, 247, 250, 0.85);
+  font-size: 0.8em;
+}
+
+.reveal .slides section.final .contato a {
+  color: $lm-ciano;
+}
+
+.reveal .slides section.final img {
+  height: 60px;
+  width: auto;
+  margin: 1.2em 0 0 0;
+}
