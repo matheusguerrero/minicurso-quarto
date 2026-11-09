@@ -1,6 +1,6 @@
 # Minicurso: Relatórios e apresentações com Quarto no RStudio
 
-Minicurso de 4 horas para quem nunca usou R nem RStudio, com a identidade visual do Lab MESTRE UFU (Manual da Marca v1.2). Tudo é feito em Quarto.
+Minicurso de 4 horas para quem nunca usou R nem RStudio, do Lab MESTRE UFU em parceria com a Laplace Consultoria (empresa júnior). Tudo é feito em Quarto. A identidade visual é a do Lab MESTRE (Manual da Marca v1.2), com o logo da Laplace ao lado do Lab na capa e no fim dos slides, no cabeçalho e no rodapé da apostila e na página de entrada. O rodapé dos slides cita as duas.
 
 **Material para os participantes: <https://matheusguerrero.github.io/minicurso-quarto/>** ([slides](https://matheusguerrero.github.io/minicurso-quarto/slides.html), [apostila em PDF](https://matheusguerrero.github.io/minicurso-quarto/apostila.pdf), [pasta do curso em .zip](https://matheusguerrero.github.io/minicurso-quarto/participantes/minicurso-quarto.zip)).
 
@@ -76,4 +76,5 @@ Esta pasta está no OneDrive. Se uma renderização falhar com "compilation fail
 - Em revealjs o Quarto esconde o código por padrão. Os slides definem `echo: true` no cabeçalho.
 - No CSS, "Source Sans 3" sem aspas invalida a regra inteira (o nome tem um número). Por isso a fonte é registrada como `SourceSans3` em `_tema/fontes.css` e no `extras/labmestre.yml` dos participantes.
 - O `extras/labmestre.yml` busca as fontes no site do Lab (`labmestreufu.com.br/assets/fonts/`). Se o site mudar essas URLs, atualize o arquivo.
+- Logos da Laplace: `_tema/img/laplace-logo-cor.png` (fundos claros) e `laplace-logo-branco.png` (fundos escuros), recortados da imagem do logo enviada pela Laplace. O manual da Laplace não traz versão vetorial nem versão em branco; a branca foi feita a partir do contorno do logo colorido. Se a Laplace mandar arquivos oficiais, troque esses dois mantendo os nomes.
 - Classes de slide: `.junto` (Faça junto), `.sua-vez`, `.solucao`, `.checkpoint` e `.compacto` (código menor). Divisórias: `# [Parte N]{.sobretitulo} Título {.divisor}`.

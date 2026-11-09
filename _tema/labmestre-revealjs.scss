@@ -101,12 +101,29 @@ $callout-color-warning: $lm-dourado;
   text-align: left;
 }
 
-#title-slide .capa-assinatura {
+// Logos da capa: Lab MESTRE e Laplace Consultoria, separados por um fio
+#title-slide .capa-logos {
+  display: flex;
+  align-items: center;
+  gap: 28px;
+  margin: 0 0 1.3em 0;
+}
+
+#title-slide .capa-logos img {
   display: block;
-  height: 66px;
   width: auto;
   max-height: none;
-  margin: 0 0 1.5em 0;
+  margin: 0;
+}
+
+#title-slide .capa-assinatura {
+  height: 66px;
+}
+
+#title-slide .capa-parceiro {
+  height: 92px;
+  padding-left: 28px;
+  border-left: 1px solid rgba(245, 247, 250, 0.35);
 }
 
 #title-slide h1.title {
@@ -631,8 +648,22 @@ $callout-color-warning: $lm-dourado;
   color: $lm-ciano;
 }
 
-.reveal .slides section.final img {
+.reveal .slides section.final .logos-final p {
+  display: flex;
+  align-items: center;
+  gap: 26px;
+  margin: 1.2em 0 0 0;
+}
+
+.reveal .slides section.final .logos-final img {
   height: 60px;
   width: auto;
-  margin: 1.2em 0 0 0;
+  max-height: none;
+  margin: 0;
+}
+
+.reveal .slides section.final .logos-final img:last-child {
+  height: 84px;
+  padding-left: 26px;
+  border-left: 1px solid rgba(245, 247, 250, 0.35);
 }

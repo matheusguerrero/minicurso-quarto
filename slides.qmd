@@ -23,7 +23,7 @@ format:
       - _tema/title-slide.html
     include-after-body: _tema/cronometro.html
     logo: _tema/img/labmestre-assinatura-horizontal-cor.svg
-    footer: "Quarto no RStudio · Lab MESTRE UFU"
+    footer: "Quarto no RStudio · Lab MESTRE UFU e Laplace Consultoria"
     width: 1280
     height: 720
     margin: 0.06
@@ -86,7 +86,7 @@ Apresentação estática, em beamer.
 Os quatro saem dos mesmos dados e de arquivos de texto que você mesmo vai escrever.
 
 ::: {.notes}
-0:00. Boas-vindas. Dizer que ninguém precisa saber R: a primeira parte ensina o mínimo.
+0:00. Boas-vindas. O minicurso é uma parceria do Lab MESTRE com a Laplace Consultoria, empresa júnior: apresentar a Laplace logo no começo. Dizer que ninguém precisa saber R: a primeira parte ensina o mínimo.
 :::
 
 ## Roteiro
@@ -1717,4 +1717,6 @@ Prof. Dr. Matheus B. Guerrero<br>
 [matheusguerrero@ufu.br](mailto:matheusguerrero@ufu.br) · [labmestreufu.com.br](https://labmestreufu.com.br)
 :::
 
-![](_tema/img/labmestre-assinatura-horizontal-negativo.svg)
+::: {.logos-final}
+![Lab MESTRE UFU](_tema/img/labmestre-assinatura-horizontal-negativo.svg) ![Laplace Consultoria](_tema/img/laplace-logo-branco.png)
+:::

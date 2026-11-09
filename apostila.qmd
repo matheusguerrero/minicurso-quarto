@@ -337,10 +337,14 @@ Próximos passos: citações com `bibliography`, painéis com `format: dashboard
 
 ## Créditos
 
-Dados: pacote `palmerpenguins` [@horst2020], a partir de @gorman2014, licença CC0. Fontes: Montserrat, Source Sans 3 e JetBrains Mono (SIL Open Font License). Identidade visual: Manual da Marca do Lab MESTRE UFU, versão 1.2.
+Realização: Lab MESTRE (IME/UFU) em parceria com a Laplace Consultoria, empresa júnior.
+
+Dados: pacote `palmerpenguins` [@horst2020], a partir de @gorman2014, licença CC0. Fontes: Montserrat, Source Sans 3 e JetBrains Mono (SIL Open Font License). Identidade visual: Manual da Marca do Lab MESTRE UFU, versão 1.2, com o logo da Laplace Consultoria.
 
 ::: {.content-visible when-format="html"}
-![](_tema/img/labmestre-barra-horizontal-ufu-ime-cor.svg){.barra-institucional fig-alt="UFU, IME e Lab MESTRE"}
+::: {.realizacao}
+![UFU, IME e Lab MESTRE](_tema/img/labmestre-barra-horizontal-ufu-ime-cor.svg){.barra-institucional} ![Laplace Consultoria](_tema/img/laplace-logo-cor.png){.logo-parceiro}
+:::
 :::
 
 ## Referências {.unnumbered .unlisted}

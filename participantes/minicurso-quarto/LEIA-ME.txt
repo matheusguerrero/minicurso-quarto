@@ -1,5 +1,5 @@
 MINICURSO · RELATÓRIOS E APRESENTAÇÕES COM QUARTO NO RSTUDIO
-Lab MESTRE · IME · UFU
+Lab MESTRE · IME · UFU, em parceria com a Laplace Consultoria
 =============================================================
 
 COMO COMEÇAR
@@ -25,6 +25,9 @@ DADOS
    Antártica (2007 a 2009). Fonte: Gorman, Williams e Fraser (2014),
    PLoS ONE 9(3): e90081, distribuídos no pacote palmerpenguins
    (Horst, Hill e Gorman, 2020), licença CC0. Nomes traduzidos para o curso.
+
+REALIZAÇÃO
+   Lab MESTRE (IME/UFU) em parceria com a Laplace Consultoria, empresa júnior.
 
 CONTATO
    Prof. Dr. Matheus B. Guerrero · matheusguerrero@ufu.br

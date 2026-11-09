@@ -52,8 +52,12 @@
 }
 \makeatother
 
-% Assinatura acima do título
-\titlehead{\includegraphics[height=13mm]{_tema/img/labmestre-assinatura-horizontal-cor-RGB.pdf}\vspace{6mm}}
+% Assinatura do Lab MESTRE e logo da Laplace Consultoria acima do título
+\titlehead{%
+  \raisebox{-0.5\height}{\includegraphics[height=13mm]{_tema/img/labmestre-assinatura-horizontal-cor-RGB.pdf}}%
+  \hspace{6mm}{\color{lmlinha}\rule[-8mm]{0.5pt}{16mm}}\hspace{6mm}%
+  \raisebox{-0.5\height}{\includegraphics[height=18mm]{_tema/img/laplace-logo-cor.png}}%
+  \vspace{2mm}}
 
 % Cabeçalho e rodapé (papel timbrado, Manual p. 14)
 \usepackage{scrlayer-scrpage}

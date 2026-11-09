@@ -2,8 +2,8 @@
 title: "Relatórios e apresentações com Quarto no RStudio"
 subtitle: "Minicurso de 4 horas · material para participantes"
 author: "Prof. Dr. Matheus B. Guerrero · Lab MESTRE · IME · UFU"
-pagetitle: "Minicurso Quarto no RStudio · Lab MESTRE UFU"
-description: "Slides, apostila e pasta do minicurso de Quarto no RStudio do Lab MESTRE (IME/UFU)."
+pagetitle: "Minicurso Quarto no RStudio · Lab MESTRE e Laplace"
+description: "Uma parceria do Lab MESTRE (IME/UFU) com a Laplace Consultoria, empresa júnior. Não é preciso saber R: o curso começa do zero."
 lang: pt-BR
 format:
   html:
@@ -55,4 +55,6 @@ Os slides abrem no navegador. Você pode acompanhar por eles e copiar os código
 
 Dúvidas: [matheusguerrero@ufu.br](mailto:matheusguerrero@ufu.br) · [labmestreufu.com.br](https://labmestreufu.com.br)
 
-![](_tema/img/labmestre-barra-horizontal-ufu-ime-cor.svg){.barra-institucional fig-alt="UFU, IME e Lab MESTRE"}
+::: {.realizacao}
+![UFU, IME e Lab MESTRE](_tema/img/labmestre-barra-horizontal-ufu-ime-cor.svg){.barra-institucional} ![Laplace Consultoria](_tema/img/laplace-logo-cor.png){.logo-parceiro}
+:::
