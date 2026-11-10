@@ -86,24 +86,24 @@ Apresentação estática, em beamer.
 Os quatro saem dos mesmos dados e de arquivos de texto que você mesmo vai escrever.
 
 ::: {.notes}
-0:00. Boas-vindas. O minicurso é uma parceria do Lab MESTRE com a Laplace Consultoria, empresa júnior: apresentar a Laplace logo no começo. Dizer que ninguém precisa saber R: a primeira parte ensina o mínimo.
+9h00. Boas-vindas. O minicurso é uma parceria do Lab MESTRE com a Laplace Consultoria, empresa júnior: apresentar a Laplace logo no começo. Dizer que ninguém precisa saber R: a primeira parte ensina o mínimo.
 :::
 
 ## Roteiro
 
 | Início | Parte | Duração |
 |:------:|:------|:-------:|
-| 0:00 | Abertura e checagem da instalação | 15 min |
-| 0:15 | **1** · R e RStudio: o mínimo | 45 min |
-| 1:00 | Pausa | 10 min |
-| 1:10 | **2** · Relatório em HTML | 50 min |
-| 2:00 | **3** · Relatório em PDF | 35 min |
-| 2:35 | Pausa | 10 min |
-| 2:45 | **4** · Apresentações: revealjs e beamer | 55 min |
-| 3:40 | **5** · Identidade visual e compartilhamento | 20 min |
+| 9h00 | Abertura e checagem da instalação | 15 min |
+| 9h15 | **1** · R e RStudio: o mínimo | 45 min |
+| 10h00 | Pausa | 15 min |
+| 10h15 | **2** · Relatório em HTML | 45 min |
+| 11h00 | **3** · Relatório em PDF | 30 min |
+| 11h30 | Coffee break | 20 min |
+| 11h50 | **4** · Apresentações: revealjs e beamer | 50 min |
+| 12h40 | **5** · Identidade visual e compartilhamento | 20 min |
 
 ::: {.notes}
-Os horários contam a partir do início do curso. Se a Parte 1 atrasar, encurtar o "Sua vez" da Parte 2 e a Parte 5.
+Termina às 13h00. O coffee break tem hora para acabar: a Parte 4 começa às 11h50. Se a manhã atrasar, fazer só o primeiro slide da Parte 5 junto e mostrar o resto.
 :::
 
 ## Como vamos trabalhar
@@ -190,7 +190,7 @@ No Windows, abrir um arquivo sem extrair faz o RStudio trabalhar numa pasta temp
 :::
 
 ::: {.notes}
-Até 0:15. Andar pela sala conferindo o canto superior direito do RStudio.
+Até 9h15. Andar pela sala conferindo o canto superior direito do RStudio.
 :::
 
 # [Parte 1]{.sobretitulo} R e RStudio: o mínimo {.divisor}
@@ -200,7 +200,7 @@ Até 0:15. Andar pela sala conferindo o canto superior direito do RStudio.
 :::
 
 ::: {.notes}
-0:15 a 1:00. Objetivo: o suficiente de R para escrever blocos de código num relatório. Não é um curso de R.
+9h15 a 10h00. Objetivo: o suficiente de R para escrever blocos de código num relatório. Não é um curso de R.
 :::
 
 ## R, RStudio e Quarto
@@ -565,9 +565,9 @@ Abra `checkpoints/parte1-analise.R` no painel **Files**. Rode tudo com <kbd>Ctrl
 
 # Pausa {.divisor}
 
-10 minutos
+15 minutos · voltamos às 10h15
 
-[10]{.cronometro .grande}
+[15]{.cronometro .grande}
 
 # [Parte 2]{.sobretitulo} Relatório em HTML {.divisor}
 
@@ -576,7 +576,7 @@ Abra `checkpoints/parte1-analise.R` no painel **Files**. Rode tudo com <kbd>Ctrl
 :::
 
 ::: {.notes}
-1:10 a 2:00.
+10h15 a 11h00. Para caber em 45 minutos: o "Sua vez" tem 5 minutos, e Erros de YAML e O editor visual são só para mostrar, um minuto cada.
 :::
 
 ## Por que não copiar e colar
@@ -916,7 +916,7 @@ knitr::kable(medias, digits = 1,
 
 ## Uma seção sobre os bicos {.sua-vez}
 
-[7]{.cronometro}
+[5]{.cronometro}
 
 No fim do `relatorio.qmd`, acrescente:
 
@@ -927,6 +927,10 @@ No fim do `relatorio.qmd`, acrescente:
 <br>
 
 Renderize. Terminou antes? Acrescente `#| echo: false` ao bloco e veja a diferença.
+
+::: {.notes}
+Quem não terminar em 5 minutos copia a solução do próximo slide e renderiza.
+:::
 
 ## Uma seção sobre os bicos {.solucao}
 
@@ -1035,7 +1039,7 @@ O checkpoint está dentro de `checkpoints/`. Por isso o caminho é `"../dados/pi
 :::
 
 ::: {.notes}
-2:00 a 2:35.
+11h00 a 11h30. Para caber em meia hora: passar rápido por O que muda no PDF e Outros formatos, e usar Se o PDF não sair só se alguém travar (a mesma tabela está na apostila, em Erros comuns).
 :::
 
 ## Do HTML para o PDF {.junto}
@@ -1174,7 +1178,7 @@ Todos com o mesmo `.qmd`. Experimente `format: docx`: abre direto no Word.
 4. Terminou? Acrescente `docx: default` em `format:` e renderize em Word.
 
 ::: {.notes}
-Quem não tiver TinyTeX funcionando: trocar pdf por typst e seguir. O resultado é parecido.
+Quem não tiver TinyTeX funcionando: trocar pdf por typst e seguir. O resultado é parecido. Se algum PDF ainda estiver renderizando às 11h30, deixar rodando durante o coffee break.
 :::
 
 ## Fim da Parte 3 {.checkpoint}
@@ -1201,11 +1205,11 @@ Um relatório estatístico que se atualiza sozinho, em HTML e em PDF, a partir d
 :::
 :::
 
-# Pausa {.divisor}
+# Coffee break {.divisor}
 
-10 minutos
+20 minutos · voltamos às 11h50
 
-[10]{.cronometro .grande}
+[20]{.cronometro .grande}
 
 # [Parte 4]{.sobretitulo} Apresentações: revealjs e beamer {.divisor}
 
@@ -1214,7 +1218,7 @@ Um relatório estatístico que se atualiza sozinho, em HTML e em PDF, a partir d
 :::
 
 ::: {.notes}
-2:45 a 3:40.
+11h50 a 12h40. Começar na hora: os dois primeiros slides são de leitura e dão tempo para quem volta do café. Mais recursos do revealjs, O resultado em beamer e Plano B são só para mostrar.
 :::
 
 ## Duas maneiras de apresentar
@@ -1499,7 +1503,7 @@ format:
 
 ## Complete a apresentação {.sua-vez}
 
-[6]{.cronometro}
+[5]{.cronometro}
 
 1. Acrescente o slide **Duas colunas** com o boxplot e o texto, se ainda não fez.
 2. Crie um slide **Médias por espécie** com a tabela do relatório (`aggregate()` e `knitr::kable()`).
@@ -1580,7 +1584,7 @@ Gráficos interativos viram imagens fixas, como no beamer.
 
 ## Seus slides em PDF {.sua-vez}
 
-[5]{.cronometro}
+[4]{.cronometro}
 
 1. Renderize o beamer.
 2. Troque o tema do beamer por `Warsaw` ou `Boadilla` e renderize de novo.
@@ -1609,7 +1613,7 @@ Abra `checkpoints/parte4-apresentacao.qmd`. Ele gera revealjs e beamer, com o gr
 :::
 
 ::: {.notes}
-3:40 a 4:00. Se o tempo estiver curto, fazer só o primeiro slide desta parte junto e mostrar o resto.
+12h40 a 13h00. Se o tempo estiver curto, fazer só o primeiro slide desta parte junto e mostrar o resto.
 :::
 
 ## Identidade visual num arquivo {.junto}

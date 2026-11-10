@@ -42,14 +42,15 @@ Os slides abrem no navegador. Você pode acompanhar por eles e copiar os código
 
 | Início | Parte |
 |:--|:--|
-| 0:00 | Abertura e checagem da instalação |
-| 0:15 | 1 · R e RStudio: o mínimo |
-| 1:00 | Pausa |
-| 1:10 | 2 · Relatório em HTML |
-| 2:00 | 3 · Relatório em PDF |
-| 2:35 | Pausa |
-| 2:45 | 4 · Apresentações: revealjs e beamer |
-| 3:40 | 5 · Identidade visual e compartilhamento |
+| 9h00 | Abertura e checagem da instalação |
+| 9h15 | 1 · R e RStudio: o mínimo |
+| 10h00 | Pausa (15 min) |
+| 10h15 | 2 · Relatório em HTML |
+| 11h00 | 3 · Relatório em PDF |
+| 11h30 | Coffee break (20 min) |
+| 11h50 | 4 · Apresentações: revealjs e beamer |
+| 12h40 | 5 · Identidade visual e compartilhamento |
+| 13h00 | Encerramento |
 
 ## Contato
 

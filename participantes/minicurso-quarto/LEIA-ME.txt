@@ -14,6 +14,10 @@ O QUE TEM AQUI
    extras/labmestre.yml ..... identidade visual do Lab MESTRE (Parte 5)
    material/ ................ os slides do curso (abra no navegador) e a apostila
 
+HORÁRIO
+   9h00 às 13h00. Pausa de 15 minutos às 10h00 e coffee break de
+   20 minutos às 11h30. Depois do café, seguimos até o fim sem pausa.
+
 SE VOCÊ SE PERDER NO CURSO
    Abra o checkpoint da parte em que estamos, renderize e continue nele.
    Os checkpoints leem os dados com "../dados/pinguins.csv" porque estão

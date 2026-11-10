@@ -121,18 +121,23 @@ Em computadores da instituição, às vezes não é possível instalar nada. Nes
 
 Os dados são medidas de 344 pinguins de três espécies (Adélia, Barbicha e Gentoo), coletadas entre 2007 e 2009 no arquipélago Palmer, na Antártica [@gorman2014; @horst2020]. Os nomes das colunas foram traduzidos para o curso.
 
+```{=latex}
+\needspace{14\baselineskip}
+```
+
 ## Roteiro do curso
 
 | Início | Parte | O que você vai fazer |
-|:--|:--|:--|
-| 0:00 | Abertura | conferir a instalação e abrir o projeto |
-| 0:15 | 1 · R e RStudio | Console, objetos, funções, ler dados, gráficos com `ggplot2` |
-| 1:00 | Pausa | |
-| 1:10 | 2 · Relatório HTML | cabeçalho YAML, Markdown, blocos de código, tabelas, números no texto |
-| 2:00 | 3 · Relatório PDF | o mesmo relatório em PDF, referências cruzadas, equações |
-| 2:35 | Pausa | |
-| 2:45 | 4 · Apresentações | slides revealjs (HTML) e beamer (PDF) |
-| 3:40 | 5 · Identidade visual | `brand.yml`, compartilhar os resultados |
+|:----|:--------------|:------------------------------|
+| 9h00 | Abertura | conferir a instalação e abrir o projeto |
+| 9h15 | 1 · R e RStudio | Console, objetos, funções, ler dados, gráficos com `ggplot2` |
+| 10h00 | Pausa (15 min) | |
+| 10h15 | 2 · Relatório HTML | cabeçalho YAML, Markdown, blocos de código, tabelas, números no texto |
+| 11h00 | 3 · Relatório PDF | o mesmo relatório em PDF, referências cruzadas, equações |
+| 11h30 | Coffee break (20 min) | |
+| 11h50 | 4 · Apresentações | slides revealjs (HTML) e beamer (PDF) |
+| 12h40 | 5 · Identidade visual | `brand.yml`, compartilhar os resultados |
+| 13h00 | Encerramento | |
 
 ## Consulta rápida
 

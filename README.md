@@ -30,20 +30,25 @@ Este README é o guia de quem dá o curso.
 - Abra `slides.html` no Chrome. <kbd>S</kbd> abre o modo apresentador: as notas trazem o horário previsto de cada parte e os erros mais comuns.
 - Nos slides "Sua vez", clique no cronômetro (canto superior direito) para iniciar ou pausar. Duplo clique reinicia. Quando o tempo acaba, ele fica dourado.
 - Cada parte termina com um slide "Checkpoint", que aponta para o arquivo pronto em `checkpoints/`. Quem se perdeu abre o arquivo e continua dali.
-- Se atrasar: encurte o "Sua vez" da Parte 2 e faça só o primeiro slide da Parte 5.
+- As notas das divisórias dizem quais slides são só para mostrar, sem fazer junto. A Parte 3 é a mais apertada: 30 minutos, com a primeira renderização em PDF. Se o TinyTeX demorar, o PDF termina durante o coffee break.
+- Se atrasar: faça só o primeiro slide da Parte 5 junto e mostre o resto.
 
 ## Ritmo
 
+Das 9h00 às 13h00. A abertura e a Parte 1 vêm antes da pausa de 15 minutos; as Partes 2 e 3, antes do coffee break das 11h30; as Partes 4 e 5 vão até o fim, sem pausa.
+
 | Início | Parte | Duração |
 |:--|:--|:--|
-| 0:00 | Abertura e checagem da instalação | 15 min |
-| 0:15 | 1 · R e RStudio: o mínimo | 45 min |
-| 1:00 | Pausa | 10 min |
-| 1:10 | 2 · Relatório em HTML | 50 min |
-| 2:00 | 3 · Relatório em PDF | 35 min |
-| 2:35 | Pausa | 10 min |
-| 2:45 | 4 · Apresentações: revealjs e beamer | 55 min |
-| 3:40 | 5 · Identidade visual e compartilhamento | 20 min |
+| 9h00 | Abertura e checagem da instalação | 15 min |
+| 9h15 | 1 · R e RStudio: o mínimo | 45 min |
+| 10h00 | Pausa | 15 min |
+| 10h15 | 2 · Relatório em HTML | 45 min |
+| 11h00 | 3 · Relatório em PDF | 30 min |
+| 11h30 | Coffee break | 20 min |
+| 11h50 | 4 · Apresentações: revealjs e beamer | 50 min |
+| 12h40 | 5 · Identidade visual e compartilhamento | 20 min |
+
+Com as duas pausas maiores, as Partes 2, 3 e 4 perderam 5 minutos cada em relação à primeira versão: os cronômetros dos "Sua vez" baixaram (Parte 2: 7 → 5 min; Parte 4: 6 → 5 e 5 → 4 min) e alguns slides passaram a ser só mostrados, como dizem as notas.
 
 ## Como renderizar
 
