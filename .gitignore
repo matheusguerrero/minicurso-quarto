@@ -14,3 +14,4 @@
 # saídas renderizadas dos checkpoints (os participantes geram as suas)
 participantes/minicurso-quarto/checkpoints/*.html
 participantes/minicurso-quarto/checkpoints/*.pdf
+.Rproj.user
