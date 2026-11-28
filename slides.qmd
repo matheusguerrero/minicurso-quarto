@@ -1218,7 +1218,7 @@ Um relatório estatístico que se atualiza sozinho, em HTML e em PDF, a partir d
 :::
 
 ::: {.notes}
-11h50 a 12h40. Começar na hora: os dois primeiros slides são de leitura e dão tempo para quem volta do café. Mais recursos do revealjs, O resultado em beamer e Plano B são só para mostrar.
+11h50 a 12h40. Começar na hora: os dois primeiros slides são de leitura e dão tempo para quem volta do café. Mais recursos do revealjs, os dois slides de fragmentos, O resultado em beamer e Plano B são só para mostrar. Se estiver atrasado, pule os fragmentos.
 :::
 
 ## Duas maneiras de apresentar
@@ -1486,6 +1486,90 @@ plotly::ggplotly(g)
 <br>
 
 Lista completa: [quarto.org/docs/presentations/revealjs](https://quarto.org/docs/presentations/revealjs/)
+
+## Fragmentos: aparecer no clique
+
+::: {.columns}
+::: {.column width="48%"}
+````{.markdown filename="apresentacao.qmd"}
+## Conclusões
+
+Os Gentoo são os mais pesados.
+
+::: {.fragment}
+Eles também têm a nadadeira
+mais longa.
+:::
+
+::: {.fragment}
+Adélia e Barbicha têm massas
+parecidas.
+:::
+````
+:::
+
+::: {.column width="52%"}
+::: {.cartao .demo}
+[Conclusões]{.titulo}
+
+Os Gentoo são os mais pesados.
+
+::: {.fragment}
+Eles também têm a nadadeira mais longa.
+:::
+
+::: {.fragment}
+Adélia e Barbicha têm massas parecidas.
+:::
+:::
+
+<br>
+
+Aperte <kbd>→</kbd>: cada `::: {.fragment}` espera um clique. Vale para texto, imagem, tabela ou gráfico.
+:::
+:::
+
+::: {.notes}
+Só para mostrar. Avançar devagar: dois cliques revelam os dois trechos, o terceiro passa de slide. Comparar com {.incremental} do slide das notas, que faz o mesmo item a item numa lista.
+:::
+
+## Fragmentos: destacar no clique
+
+::: {.columns}
+::: {.column width="48%"}
+````{.markdown filename="apresentacao.qmd"}
+Os Gentoo pesam, em média,
+[5,1 kg]{.fragment .highlight-red},
+contra [3,7 kg]{.fragment .highlight-blue}
+das outras duas espécies.
+````
+
+<br>
+
+| Troque por | Efeito no clique |
+|:--|:--|
+| `.highlight-green` | fica verde |
+| `.semi-fade-out` | fica apagado |
+| `.strike` | é riscado |
+| `.fade-out` | some |
+:::
+
+::: {.column width="52%"}
+::: {.cartao .demo}
+[Resultado]{.titulo}
+
+Os Gentoo pesam, em média, [5,1 kg]{.fragment .highlight-red}, contra [3,7 kg]{.fragment .highlight-blue} das outras duas espécies.
+:::
+
+<br>
+
+Aqui o texto já está na tela desde o início. O clique só muda a cor do trecho entre colchetes.
+:::
+:::
+
+::: {.notes}
+Só para mostrar. Dois cliques: o primeiro pinta 5,1 kg de vermelho, o segundo pinta 3,7 kg de azul. Os colchetes marcam o trecho; as classes depois dele dizem o que acontece.
+:::
 
 ## Opções da apresentação {.junto}
 

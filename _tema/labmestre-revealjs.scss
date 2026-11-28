@@ -438,6 +438,11 @@ $callout-color-warning: $lm-dourado;
 
 // Título do cartão. Não use ### dentro de cartões: o Pandoc transforma
 // o cartão numa <section> e o revealjs passa a tratá-lo como slide.
+// Cartão que mostra um efeito ao vivo (fragmentos): letra do tamanho do slide
+.reveal .cartao.demo {
+  font-size: 1em;
+}
+
 .reveal .cartao .titulo {
   display: block;
   margin: 0 0 0.15em 0;
